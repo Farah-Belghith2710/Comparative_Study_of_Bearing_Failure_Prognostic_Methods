@@ -1,6 +1,5 @@
 # Étude comparative de pronostic de défaillance de roulements
 
-**Module :** Sûreté de fonctionnement et maintenance · **Encadrant :** M. Fayçal Ben Hmida · ENSIT, GMAM 3
 **Équipe :** Farah Belghith, Rami Kammoun, Selim Najjar
 **Données :** FEMTO-ST / PRONOSTIA, challenge IEEE PHM 2012 (17 roulements, 3 conditions opératoires)
 **Livrables :** pipeline Python en 4 sprints, 23 figures, dashboard interactif en 8 pages (Streamlit), données synthétiques de maintenance (parc simulé, 4 types de maintenance, indices FMDS)
