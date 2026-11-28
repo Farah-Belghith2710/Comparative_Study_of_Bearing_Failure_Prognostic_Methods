@@ -49,11 +49,13 @@ cartes = [
      "(XAI) et covariables.", "pages/comparaison.py"),
     ("Sprint 4", "Décision et économie", "Correctif, préventif à l'âge T*, conditionnel ou prédictif : quelle "
      "stratégie coûte le moins ?", "pages/economie.py"),
+    ("Complément", "Maintenance d'un parc simulé", "Données synthétiques : 4 types de maintenance, journal "
+     "GMAO, MTBF, MTTR, disponibilité et indices FMDS.", "pages/maintenance.py"),
     ("Sprint 4", "Tests et validation", "Données simulées, tests statistiques et tests automatiques du code.",
      "pages/tests.py"),
 ]
-for ligne_cartes in (cartes[:3], cartes[3:]):
-    for colonne, (numero, titre, texte, fichier) in zip(st.columns(3), ligne_cartes):
+for ligne_cartes in (cartes[:4], cartes[4:]):
+    for colonne, (numero, titre, texte, fichier) in zip(st.columns(4), ligne_cartes):
         with colonne:
             st.html(carte(numero, titre, texte))
             st.page_link(fichier, label="Ouvrir la page", icon=":material/arrow_forward:")

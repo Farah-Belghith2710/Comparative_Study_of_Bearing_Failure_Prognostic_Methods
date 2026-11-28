@@ -1,0 +1,327 @@
+{
+ "description": "Parc simulé avec les lois de PRONOSTIA (Weibull, Wiener) et des hypothèses de maintenance : 4 types de maintenance (NF EN 13306) et indices FMDS. Régénérer : python 5_maintenance_synthetique.py",
+ "hypotheses": [
+  {
+   "Paramètre": "Parc",
+   "Valeur": "30 machines identiques (1 roulement critique chacune), en marche 24 h/24",
+   "Origine": "hypothèse"
+  },
+  {
+   "Paramètre": "Historique",
+   "Valeur": "5 ans, du 01/01/2021 au 31/12/2025",
+   "Origine": "hypothèse"
+  },
+  {
+   "Paramètre": "Échelle de temps",
+   "Valeur": "1 min d'essai accéléré = 24 h de service (même β, η × 24)",
+   "Origine": "hypothèse"
+  },
+  {
+   "Paramètre": "Durée de vie (Weibull)",
+   "Valeur": "β = 1.85, η = 422 min d'essai, soit 422 jours",
+   "Origine": "PRONOSTIA (fiabilite.json)"
+  },
+  {
+   "Paramètre": "Phase de dégradation P-F (Wiener)",
+   "Valeur": "dérive μ ~ N(0.281 ; 0.276) par min, seuil D ~ N(3.34 ; 0.63), bruit σ = 0.244 ; durée = loi inverse gaussienne (médiane ≈ 11 jours)",
+   "Origine": "PRONOSTIA (rul.json)"
+  },
+  {
+   "Paramètre": "Attente après une panne",
+   "Valeur": "12 h (pièce + technicien)",
+   "Origine": "hypothèse"
+  },
+  {
+   "Paramètre": "Réparation après panne (TTR)",
+   "Valeur": "log-normale, médiane 8 h, σ(ln) = 0.5",
+   "Origine": "hypothèse"
+  },
+  {
+   "Paramètre": "Remplacement planifié",
+   "Valeur": "log-normale, médiane 2 h, σ(ln) = 0.3",
+   "Origine": "hypothèse"
+  },
+  {
+   "Paramètre": "Délai logistique après une alarme",
+   "Valeur": "48 h (la machine continue de tourner)",
+   "Origine": "hypothèse"
+  },
+  {
+   "Paramètre": "Inspection vibratoire",
+   "Valeur": "tous les 7 jours, à dates fixes",
+   "Origine": "hypothèse"
+  },
+  {
+   "Paramètre": "Coûts (1 u = un remplacement planifié)",
+   "Valeur": "Cp = 1 u, Cc = 5 u, une inspection = 0.01 u",
+   "Origine": "hypothèse"
+  },
+  {
+   "Paramètre": "Âge du remplacement systématique T*",
+   "Valeur": "224 jours (src/economie.age_optimal avec β, η, Cp, Cc)",
+   "Origine": "calculé (PRONOSTIA + coûts)"
+  },
+  {
+   "Paramètre": "Erreur du pronostic",
+   "Valeur": "RUL estimée = vraie RUL × exp(0.2·z), z ~ N(0, 1)",
+   "Origine": "hypothèse"
+  },
+  {
+   "Paramètre": "Marge de sécurité (prévisionnelle)",
+   "Valeur": "30 % de la RUL estimée",
+   "Origine": "hypothèse"
+  },
+  {
+   "Paramètre": "Hasard",
+   "Valeur": "graine 42, tous les tirages d'une machine faits une fois au départ",
+   "Origine": "hypothèse"
+  }
+ ],
+ "parametres": {
+  "n_machines": 30,
+  "annees": 5,
+  "date_debut": "2021-01-01",
+  "heures_par_minute_essai": 24.0,
+  "beta": 1.848,
+  "eta_min": 422.2,
+  "mu0": 0.2805,
+  "s0": 0.276,
+  "sigma": 0.2445,
+  "seuil": 3.3357,
+  "seuil_ecart": 0.6346,
+  "attente_panne_h": 12.0,
+  "ttr_mediane_h": 8.0,
+  "ttr_sigma_log": 0.5,
+  "remplacement_mediane_h": 2.0,
+  "remplacement_sigma_log": 0.3,
+  "delai_logistique_h": 48.0,
+  "intervalle_inspection_j": 7,
+  "cp": 1.0,
+  "cc": 5.0,
+  "ci": 0.01,
+  "erreur_pronostic": 0.2,
+  "marge": 0.3,
+  "graine": 42
+ },
+ "t_etoile_j": 224.0,
+ "strategies": {
+  "Corrective": {
+   "pannes": 127,
+   "remplacements_preventifs": 0,
+   "roulements_consommes": 127,
+   "inspections": 0,
+   "temps_marche_h": 1311932.6,
+   "mtbf_h": 10330.178,
+   "mttr_h": 9.948,
+   "mdt_h": 21.948,
+   "disponibilite": 0.9979,
+   "arret_h_par_machine_an": 18.5827,
+   "cout_total_u": 635.0,
+   "cout_u_par_machine_an": 4.2333,
+   "vie_perdue_moyenne_j": 0.0
+  },
+  "Préventive systématique": {
+   "pannes": 55,
+   "remplacements_preventifs": 194,
+   "roulements_consommes": 249,
+   "inspections": 0,
+   "temps_marche_h": 1313076.62,
+   "mtbf_h": 23874.1204,
+   "mttr_h": 3.9493,
+   "mdt_h": 22.3609,
+   "disponibilite": 0.9988,
+   "arret_h_par_machine_an": 10.9559,
+   "cout_total_u": 469.0,
+   "cout_u_par_machine_an": 3.1267,
+   "vie_perdue_moyenne_j": 233.2155
+  },
+  "Préventive conditionnelle": {
+   "pannes": 23,
+   "remplacements_preventifs": 113,
+   "roulements_consommes": 136,
+   "inspections": 7795,
+   "temps_marche_h": 1313958.83,
+   "mtbf_h": 57128.6448,
+   "mttr_h": 3.5674,
+   "mdt_h": 22.2887,
+   "disponibilite": 0.9994,
+   "arret_h_par_machine_an": 5.0745,
+   "cout_total_u": 305.95,
+   "cout_u_par_machine_an": 2.0397,
+   "vie_perdue_moyenne_j": 49.8805
+  },
+  "Préventive prévisionnelle": {
+   "pannes": 29,
+   "remplacements_preventifs": 101,
+   "roulements_consommes": 130,
+   "inspections": 7792,
+   "temps_marche_h": 1313856.11,
+   "mtbf_h": 45305.3831,
+   "mttr_h": 3.9684,
+   "mdt_h": 22.2245,
+   "disponibilite": 0.9993,
+   "arret_h_par_machine_an": 5.7593,
+   "cout_total_u": 323.92,
+   "cout_u_par_machine_an": 2.1595,
+   "vie_perdue_moyenne_j": 17.7228
+  }
+ },
+ "fmds": {
+  "Corrective": {
+   "fiabilite": {
+    "beta": 1.8901,
+    "eta_j": 451.9953,
+    "beta_vrai": 1.848,
+    "eta_vrai_j": 422.2,
+    "pannes": 127,
+    "censures": 30
+   },
+   "maintenabilite": {
+    "mu": 2.1674,
+    "sigma": 0.5114,
+    "mttr_h": 9.9563,
+    "t90_h": 16.8248,
+    "ks": {
+     "n": 127,
+     "ecart": 0.0629,
+     "seuil": 0.1207,
+     "acceptee": true
+    },
+    "mttr_vrai_h": 9.0652
+   }
+  },
+  "Préventive systématique": {
+   "fiabilite": {
+    "beta": 2.2022,
+    "eta_j": 426.1947,
+    "beta_vrai": 1.848,
+    "eta_vrai_j": 422.2,
+    "pannes": 55,
+    "censures": 224
+   },
+   "maintenabilite": {
+    "mu": 2.2271,
+    "sigma": 0.4937,
+    "mttr_h": 10.4749,
+    "t90_h": 17.4594,
+    "ks": {
+     "n": 55,
+     "ecart": 0.0942,
+     "seuil": 0.1834,
+     "acceptee": true
+    },
+    "mttr_vrai_h": 9.0652
+   }
+  },
+  "Préventive conditionnelle": {
+   "fiabilite": {
+    "beta": 1.7644,
+    "eta_j": 1161.5719,
+    "beta_vrai": 1.848,
+    "eta_vrai_j": 422.2,
+    "pannes": 23,
+    "censures": 143
+   },
+   "maintenabilite": {
+    "mu": 2.1895,
+    "sigma": 0.5196,
+    "mttr_h": 10.2218,
+    "t90_h": 17.3824,
+    "ks": {
+     "n": 23,
+     "ecart": 0.1404,
+     "seuil": 0.2836,
+     "acceptee": true
+    },
+    "mttr_vrai_h": 9.0652
+   }
+  },
+  "Préventive prévisionnelle": {
+   "fiabilite": {
+    "beta": 2.0173,
+    "eta_j": 940.7004,
+    "beta_vrai": 1.848,
+    "eta_vrai_j": 422.2,
+    "pannes": 29,
+    "censures": 131
+   },
+   "maintenabilite": {
+    "mu": 2.1544,
+    "sigma": 0.594,
+    "mttr_h": 10.2867,
+    "t90_h": 18.4615,
+    "ks": {
+     "n": 29,
+     "ecart": 0.1089,
+     "seuil": 0.2525,
+     "acceptee": true
+    },
+    "mttr_vrai_h": 9.0652
+   }
+  }
+ },
+ "disponibilite": {
+  "mut_h": 9000.4736,
+  "mdt_h": 21.948,
+  "disponibilite": 0.9976,
+  "simulation_corrective": 0.9979
+ },
+ "securite": "non quantifiée : aucune donnée sur la gravité des pannes",
+ "inspection_conditionnelle": [
+  {
+   "intervalle_j": 1,
+   "cout_u_par_machine_an": 4.5587,
+   "pannes": 0,
+   "inspections": 54780
+  },
+  {
+   "intervalle_j": 2,
+   "cout_u_par_machine_an": 2.7327,
+   "pannes": 0,
+   "inspections": 27390
+  },
+  {
+   "intervalle_j": 3,
+   "cout_u_par_machine_an": 2.1493,
+   "pannes": 1,
+   "inspections": 18240
+  },
+  {
+   "intervalle_j": 5,
+   "cout_u_par_machine_an": 2.0898,
+   "pannes": 17,
+   "inspections": 10947
+  },
+  {
+   "intervalle_j": 7,
+   "cout_u_par_machine_an": 2.0397,
+   "pannes": 23,
+   "inspections": 7795
+  },
+  {
+   "intervalle_j": 10,
+   "cout_u_par_machine_an": 2.1503,
+   "pannes": 33,
+   "inspections": 5455
+  },
+  {
+   "intervalle_j": 14,
+   "cout_u_par_machine_an": 2.2065,
+   "pannes": 39,
+   "inspections": 3897
+  },
+  {
+   "intervalle_j": 21,
+   "cout_u_par_machine_an": 2.6519,
+   "pannes": 59,
+   "inspections": 2579
+  },
+  {
+   "intervalle_j": 30,
+   "cout_u_par_machine_an": 2.653,
+   "pannes": 61,
+   "inspections": 1795
+  }
+ ],
+ "duree_s": 0.19
+}

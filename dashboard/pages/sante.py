@@ -38,7 +38,7 @@ for debut, fin in info["episodes"]:
     annulee = fin < s["index"].max()
     fig.add_vrect(x0=debut * 10 / 60, x1=fin * 10 / 60, fillcolor=NEUTRE if annulee else DEGRADE, opacity=0.3,
                   line_width=0, annotation_text="" if annulee else "défaut confirmé",
-                  annotation_position="top left", annotation_font_color=ENCRE_2)
+                  annotation_position="top right", annotation_font_color=ENCRE_2)
 fig.add_trace(ligne(s["temps_min"], s["h_rms_norm"], "RMS horizontal (lissé)", CATEGORIES[0], 1.2))
 fig.add_trace(ligne(s["temps_min"], s["v_rms_norm"], "RMS vertical (lissé)", CATEGORIES[1], 1.2))
 fig.add_hline(y=info["seuil_h"], line=dict(color=CATEGORIES[0], width=1, dash="dash"))
@@ -49,6 +49,7 @@ if ligne_tab["ensemble"] == "test":
     fig.add_vline(x=ligne_tab["troncature"] * 10 / 60, line=dict(color=ENCRE_2, width=1.5, dash="dot"),
                   annotation_text="troncature", annotation_position="bottom right")
 styliser(fig, hauteur=380, titre_x="temps (min)", titre_y="log(RMS / RMS sain)")
+fig.update_layout(margin=dict(l=10, r=40, t=40, b=10))   # place pour le texte « défaut confirmé » à droite
 st.plotly_chart(fig)
 st.caption("Zones grises : fausses alarmes annulées ; zone orange : défaut confirmé. Pointillés horizontaux : "
            "seuils 3 σ de chaque axe. Trait noir vertical : FPT retenu.")

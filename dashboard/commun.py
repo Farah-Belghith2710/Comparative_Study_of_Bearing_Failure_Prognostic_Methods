@@ -33,7 +33,7 @@ STYLE = """
 /* indicateurs (st.metric) : cartes blanches à bord fin */
 [data-testid="stMetric"] {background: #FFFFFF; border: 1px solid #E3E5E8; border-radius: 10px; padding: 12px 16px;}
 [data-testid="stMetricLabel"] p {color: #57606A;}
-[data-testid="stMetricValue"] {color: #1F2328;}
+[data-testid="stMetricValue"] {color: #1F2328; font-size: 1.75rem !important;}
 /* graphiques posés sur des cartes blanches */
 [data-testid="stPlotlyChart"] {background: #FFFFFF; border: 1px solid #E3E5E8; border-radius: 10px; padding: 6px 8px;}
 /* titres de section : texte foncé, sans soulignement */
@@ -42,7 +42,7 @@ STYLE = """
 .titre-page {font-size: 1.9rem; font-weight: 700; color: #1F2328; line-height: 1.25; margin: 0;}
 .sous-titre-page {color: #57606A; font-size: 1rem; margin: 6px 0 0 0; max-width: 64rem;}
 /* cartes de la page d'accueil */
-.carte {background: #FFFFFF; border: 1px solid #E3E5E8; border-radius: 10px; padding: 14px 16px 12px; min-height: 150px;}
+.carte {background: #FFFFFF; border: 1px solid #E3E5E8; border-radius: 10px; padding: 14px 16px 12px; min-height: 175px;}
 .carte .numero {color: #2a78d6; font-size: 0.8rem; font-weight: 600;}
 .carte h4 {margin: 4px 0; padding: 0; color: #1F2328; font-size: 1.05rem;}
 .carte p {margin: 0; color: #57606A; font-size: 0.92rem; line-height: 1.45;}

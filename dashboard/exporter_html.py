@@ -2,7 +2,7 @@
 
     python dashboard/exporter_html.py      ->  dashboard_hors_ligne/index.html
 
-Idée : on exécute les 7 pages du dashboard avec un « faux » Streamlit qui, au lieu d'afficher,
+Idée : on exécute les 8 pages du dashboard avec un « faux » Streamlit qui, au lieu d'afficher,
 écrit du HTML. Les graphiques restent interactifs (zoom, survol, légende cliquable) ;
 les menus et curseurs gardent leur valeur par défaut (ils ne marchent que dans le vrai dashboard).
 """
@@ -27,7 +27,8 @@ PAGES = [  # (fichier, titre du menu) : même ordre que dans app.py
     ("pronostic", "3 · Pronostic de la RUL"),
     ("comparaison", "4 · Comparaison des modèles"),
     ("economie", "5 · Décision et économie"),
-    ("tests", "6 · Tests et validation"),
+    ("maintenance", "6 · Maintenance d'un parc simulé"),
+    ("tests", "7 · Tests et validation"),
 ]
 COULEURS_TEXTE = {"green": "#1a7f37", "orange": "#bc4c00", "red": "#cf222e", "blue": "#2a78d6",
                   "gray": "#57606A", "grey": "#57606A", "violet": "#8250df"}
@@ -198,6 +199,11 @@ class Bloc:
         self._valeur(label, value)
         return value
 
+    def download_button(self, label, data=None, file_name="", **_):
+        self.ajouter(f'<div class="reglage">{en_ligne(label)} : <em>disponible dans le dashboard en ligne '
+                     f'({html.escape(file_name)})</em></div>')
+        return False
+
 
 class Colonne(Bloc):
     def __init__(self, poids):
@@ -236,7 +242,7 @@ def faux_streamlit():
     st = types.ModuleType("streamlit")
     for nom in ["markdown", "caption", "subheader", "info", "warning", "html", "metric", "plotly_chart",
                 "dataframe", "table", "columns", "expander", "page_link", "selectbox", "radio", "multiselect",
-                "toggle", "slider"]:
+                "toggle", "slider", "download_button"]:
         st.__dict__[nom] = (lambda n: lambda *a, **k: getattr(Bloc.pile[-1], n)(*a, **k))(nom)
     st.cache_data = lambda f=None, **_: f if callable(f) else (lambda g: g)
     st.set_page_config = lambda *a, **k: None
@@ -273,7 +279,7 @@ code {background: #F6F7F9; border: 1px solid #E3E5E8; padding: 0 4px; border-rad
 .metrique .valeur {color: #1F2328; font-size: 1.6rem; font-weight: 600; line-height: 1.25;
                    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
 .graphique {background: #FFFFFF; border: 1px solid #E3E5E8; border-radius: 10px; padding: 6px 8px; margin: 8px 0;}
-.tableau {overflow-x: auto; margin: 8px 0; border: 1px solid #E3E5E8; border-radius: 10px;}
+.tableau {overflow: auto; max-height: 480px; margin: 8px 0; border: 1px solid #E3E5E8; border-radius: 10px;}
 .tableau table {border-collapse: collapse; width: 100%; font-size: .86rem;}
 .tableau th {background: #F6F7F9; color: #1F2328; text-align: left; padding: 7px 10px; font-weight: 600;}
 .tableau td {padding: 6px 10px; border-top: 1px solid #ECEDEF;}

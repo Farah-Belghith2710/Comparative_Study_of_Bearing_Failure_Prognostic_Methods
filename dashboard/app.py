@@ -15,7 +15,8 @@ pages = [
     st.Page("pages/pronostic.py", title="3 · Pronostic de la RUL", icon=":material/timer:"),
     st.Page("pages/comparaison.py", title="4 · Comparaison des modèles", icon=":material/leaderboard:"),
     st.Page("pages/economie.py", title="5 · Décision et économie", icon=":material/savings:"),
-    st.Page("pages/tests.py", title="6 · Tests et validation", icon=":material/fact_check:"),
+    st.Page("pages/maintenance.py", title="6 · Maintenance d'un parc simulé", icon=":material/build:"),
+    st.Page("pages/tests.py", title="7 · Tests et validation", icon=":material/fact_check:"),
 ]
 
 with st.sidebar:
