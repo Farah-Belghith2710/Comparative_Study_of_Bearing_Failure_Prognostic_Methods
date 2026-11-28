@@ -1,4 +1,4 @@
-"""Dashboard du projet — lancer depuis le dossier du projet :
+"""Dashboard du projet - lancer depuis le dossier du projet :
 
     streamlit run dashboard/app.py
 
@@ -6,7 +6,7 @@ Il lit les résultats déjà calculés (dossier results/) : pas besoin de relanc
 """
 import streamlit as st
 
-st.set_page_config(page_title="Pronostic de roulements — PRONOSTIA", page_icon="〽️", layout="wide")
+st.set_page_config(page_title="Pronostic de roulements - PRONOSTIA", page_icon="〽️", layout="wide")
 
 pages = [
     st.Page("pages/accueil.py", title="Vue d'ensemble", icon=":material/dashboard:", default=True),
@@ -21,7 +21,7 @@ pages = [
 
 with st.sidebar:
     st.markdown("**Pronostic de roulements**")
-    st.caption("Étude comparative de pronostic de défaillance — données FEMTO-ST / PRONOSTIA (IEEE PHM 2012)")
-    st.html('<div class="signature">ENSIT · GMAM 3 · 2026–2027 — Farah Belghith, Rami Kammoun, Selim Najjar</div>')
+    st.caption("Étude comparative de pronostic de défaillance - données FEMTO-ST / PRONOSTIA (IEEE PHM 2012)")
+    st.html('<div class="signature">ENSIT · GMAM 3 · 2026–2027 · Farah Belghith, Rami Kammoun, Selim Najjar</div>')
 
 st.navigation(pages).run()
