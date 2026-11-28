@@ -3,13 +3,13 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from commun import (COULEURS_CONDITIONS, COULEURS_MODELES, COULEURS_PAGES, ENCRE, ENCRE_2, carte, charger, charger_series,
-                    entete, roulements, styliser)
+from commun import (COULEURS_CONDITIONS, COULEURS_MODELES, ENCRE, ENCRE_2, carte, charger, charger_series, entete,
+                    roulements, styliser)
 
 entete("Pronostic de la durée de vie résiduelle (RUL) de roulements",
        "Étude comparative sur les données FEMTO-ST / PRONOSTIA du challenge IEEE PHM 2012 : "
        "fiabilité, détection du premier défaut, modèles stochastique, ML classique et deep learning, "
-       "puis décision de maintenance.", "accueil", "Vue d'ensemble")
+       "puis décision de maintenance.")
 
 tab = roulements()
 rul = charger("rul.json")
@@ -40,22 +40,22 @@ st.info(f"**À retenir.** Au moment de la troncature du challenge, **{n_sains} r
 st.subheader("Démarche en 4 sprints, de A à Z")
 cartes = [
     ("Sprint 1", "Données et fiabilité", "24 889 fichiers, contrôle qualité, filtre 10 Hz – 10 kHz, "
-     "Kaplan-Meier, Weibull, B10, B50, L10.", "donnees", "pages/donnees.py"),
+     "Kaplan-Meier, Weibull, B10, B50, L10.", "pages/donnees.py"),
     ("Sprint 2", "Santé et premier défaut", "34 features, normalisation par l'état sain, FPT par la règle "
-     "des 3 σ, indicateur de santé.", "sante", "pages/sante.py"),
+     "des 3 σ, indicateur de santé.", "pages/sante.py"),
     ("Sprint 3", "Modèles de RUL", "Wiener bayésien, SVR, GPR, Random Forest, LSTM et CNN 1D, réglés en "
-     "laissant un roulement de côté.", "pronostic", "pages/pronostic.py"),
+     "laissant un roulement de côté.", "pages/pronostic.py"),
     ("Sprint 4", "Comparaison des modèles", "RMSE, MAE, score PHM asymétrique, bootstrap, explicabilité "
-     "(XAI) et covariables.", "comparaison", "pages/comparaison.py"),
+     "(XAI) et covariables.", "pages/comparaison.py"),
     ("Sprint 4", "Décision et économie", "Correctif, préventif à l'âge T*, conditionnel ou prédictif : quelle "
-     "stratégie coûte le moins ?", "economie", "pages/economie.py"),
+     "stratégie coûte le moins ?", "pages/economie.py"),
     ("Sprint 4", "Tests et validation", "Données simulées, tests statistiques et tests automatiques du code.",
-     "tests", "pages/tests.py"),
+     "pages/tests.py"),
 ]
 for ligne_cartes in (cartes[:3], cartes[3:]):
-    for colonne, (numero, titre, texte, page, fichier) in zip(st.columns(3), ligne_cartes):
+    for colonne, (numero, titre, texte, fichier) in zip(st.columns(3), ligne_cartes):
         with colonne:
-            st.html(carte(numero, titre, texte, COULEURS_PAGES[page][1]))
+            st.html(carte(numero, titre, texte))
             st.page_link(fichier, label="Ouvrir la page", icon=":material/arrow_forward:")
 
 # ---------------------------------------------------------------- durées de vie

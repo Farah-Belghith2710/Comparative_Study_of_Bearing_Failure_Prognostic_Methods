@@ -9,11 +9,11 @@ from commun import ENCRE, RACINE, charger, entete, styliser, transparent
 
 entete("Tests et validation",
        "Avant de croire un résultat, on vérifie la méthode : sur des données simulées où la bonne réponse est "
-       "connue, avec des tests statistiques, et avec des tests automatiques du code.", "tests", "Sprint 4 · Validation")
+       "connue, avec des tests statistiques, et avec des tests automatiques du code.")
 
 comp = charger("complements.json")
 rul = charger("rul.json")
-BLEUS = ["#1c5cab", "#3987e5", "#9ec5f4"]       # une seule teinte, de sombre à clair (petit -> grand échantillon)
+BLEUS = ["#184f95", "#2a78d6", "#86b6ef"]       # une seule teinte, de foncé à clair (petit -> grand échantillon)
 
 
 def lister_tests():
@@ -80,7 +80,7 @@ with gauche:
     noms = scenarios + ["vraies données (11 roulements de test)"]
     valeurs = [100 * sim[s]["couverture_90"] for s in scenarios] + [100 * reel]
     fig = go.Figure(go.Bar(x=valeurs, y=noms, orientation="h", marker_cornerradius=4,
-                           marker_color=["#5598e7"] * len(scenarios) + ["#d95926"],
+                           marker_color=["#86b6ef"] * len(scenarios) + ["#eb6834"],
                            text=[f"{v:.0f} %" for v in valeurs], textposition="outside", cliponaxis=False,
                            hovertemplate="%{y} : %{x:.0f} %<extra></extra>"))
     fig.add_vline(x=90, line=dict(color=ENCRE, width=1.5, dash="dash"), annotation_text="objectif 90 %",

@@ -4,13 +4,13 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from commun import COULEURS_MODELES, COULEURS_PAGES, ENCRE, ENCRE_2, FOND, charger, entete, roulements, styliser
+from commun import ACCENT, COULEURS_MODELES, ENCRE, ENCRE_2, FOND, charger, entete, roulements, styliser
 from src import economie
 
 entete("Décision de maintenance et économie",
        "On rejoue la vie des 11 roulements de test avec chaque stratégie : remplacer trop tard coûte une panne, "
        "remplacer trop tôt gaspille de la durée de vie. Tous les coûts sont en unités relatives (1 u = un "
-       "remplacement planifié).", "economie", "Sprint 4 · Décision")
+       "remplacement planifié).")
 
 rul, sante, fiab = charger("rul.json"), charger("sante.json"), charger("fiabilite.json")
 tab = roulements().set_index("roulement")
@@ -50,8 +50,8 @@ m4.metric("Pannes évitées", f"{meilleure['pannes_evitees_pct']:.0f} %",
           help="Part des 11 roulements remplacés avant leur panne")
 
 # ---------------------------------------------------------------- comparaison des stratégies
-GRIS = {"Corrective": "#A7B0BF", "Préventive (âge T*)": "#8B95A6", "Conditionnelle (dès le FPT)": "#737E90",
-        "Idéale (juste avant la panne)": "#5E697B", "Prédictive (Wiener prudent, 5 %)": "#86b6ef"}
+GRIS = {"Corrective": "#C4C9D0", "Préventive (âge T*)": "#A9AFB8", "Conditionnelle (dès le FPT)": "#8C939D",
+        "Idéale (juste avant la panne)": "#6E757F", "Prédictive (Wiener prudent, 5 %)": "#86b6ef"}
 
 
 def couleur(strategie):
@@ -78,7 +78,7 @@ with droite:
     st.markdown("**Remplacement préventif à âge fixe : le coût dépend de l'âge choisi**")
     ages, couts = economie.couts_age(beta, eta, 1.0, cc, t_max=700)
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=ages, y=couts, mode="lines", line=dict(color=COULEURS_PAGES["economie"][2], width=2.5),
+    fig.add_trace(go.Scatter(x=ages, y=couts, mode="lines", line=dict(color=ACCENT, width=2.5),
                              name="coût par heure C(T)", hovertemplate="T = %{x:.0f} min : %{y:.3f} u/h<extra></extra>"))
     c_corrective = cc / fiab["weibull"]["mttf_min"] * 60          # tout correctif : Cc / MTTF
     fig.add_hline(y=c_corrective, line=dict(color=ENCRE_2, width=1, dash="dot"))

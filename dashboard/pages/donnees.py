@@ -9,7 +9,7 @@ from commun import (BLEU_TRANSPARENT, CATEGORIES, COULEURS_CONDITIONS, DISCRET, 
 
 entete("Données vibratoires et fiabilité",
        "Plateforme PRONOSTIA : 2 accéléromètres (horizontal et vertical), 25,6 kHz, 0,1 s enregistrée toutes les 10 s. "
-       "Essais arrêtés quand la vibration dépasse 20 g.", "donnees", "Sprint 1 · Données")
+       "Essais arrêtés quand la vibration dépasse 20 g.")
 
 tab = roulements()
 series = charger_series()
@@ -161,13 +161,13 @@ st.caption(f"Intervalles de confiance à 95 % par bootstrap (on refait l'ajustem
 v = comp["vraisemblance"]
 gauche, droite = st.columns([1.1, 1])
 with gauche:
-    st.markdown("**Log-vraisemblance de la loi de Weibull** (plus c'est clair, plus les données sont probables)")
+    st.markdown("**Log-vraisemblance de la loi de Weibull** (plus c'est foncé, plus les données sont probables)")
     surface = v["surface"]
     fig = go.Figure()
     fig.add_trace(go.Contour(x=surface["beta"], y=surface["eta_min"], z=surface["log_vraisemblance"],
-                             colorscale=[[0, "#0F1A2B"], [0.6, "#1F5FAF"], [1, "#9EC5F4"]],
+                             colorscale=[[0, "#F6F7F9"], [0.6, "#86b6ef"], [1, "#184f95"]],
                              contours=dict(start=surface["seuil_region_95"] - 12, end=surface["seuil_region_95"] + 3,
-                                           size=1.5), line=dict(width=0.5, color="rgba(255, 255, 255, 0.15)"),
+                                           size=1.5), line=dict(width=0.5, color="rgba(31, 35, 40, 0.12)"),
                              colorbar=dict(title="log-vrais.", thickness=12),
                              hovertemplate="β = %{x:.2f}, η = %{y:.0f} min : %{z:.1f}<extra></extra>"))
     fig.add_trace(go.Contour(x=surface["beta"], y=surface["eta_min"], z=surface["log_vraisemblance"],
@@ -175,7 +175,7 @@ with gauche:
                                            coloring="none"), line=dict(width=2.5, color=ENCRE, dash="dash"),
                              showscale=False, name="région de confiance 95 %", hoverinfo="skip", showlegend=True))
     fig.add_trace(go.Scatter(x=[w["beta"]], y=[w["eta_min"]], mode="markers", name="maximum de vraisemblance",
-                             marker=dict(size=13, color="#d95926", symbol="x", line=dict(width=1, color=FOND))))
+                             marker=dict(size=13, color=CATEGORIES[1], symbol="x", line=dict(width=1, color=FOND))))
     styliser(fig, hauteur=380, titre_x="forme β", titre_y="échelle η (min)")
     fig.update_layout(hovermode="closest")
     st.plotly_chart(fig)

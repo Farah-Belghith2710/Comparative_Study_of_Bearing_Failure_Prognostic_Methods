@@ -29,8 +29,8 @@ PAGES = [  # (fichier, titre du menu) : même ordre que dans app.py
     ("economie", "5 · Décision et économie"),
     ("tests", "6 · Tests et validation"),
 ]
-COULEURS_TEXTE = {"green": "#3DD68C", "orange": "#FFA94D", "red": "#FF6B6B", "blue": "#6EA8FF",
-                  "gray": "#9AA6B8", "grey": "#9AA6B8", "violet": "#B197FC"}
+COULEURS_TEXTE = {"green": "#1a7f37", "orange": "#bc4c00", "red": "#cf222e", "blue": "#2a78d6",
+                  "gray": "#57606A", "grey": "#57606A", "violet": "#8250df"}
 
 
 # ---------------------------------------------------------------- petit convertisseur Markdown
@@ -132,9 +132,7 @@ class Bloc:
         self.ajouter(f'<div class="encadre attention">{markdown(texte)}</div>')
 
     def html(self, contenu, **_):
-        accent = re.search(r":root \{--accent: (#[0-9A-Fa-f]{6});\}", contenu)
-        if accent:                     # le style commun est déjà dans la page : on garde juste la couleur
-            Page.courante.accent = accent.group(1)
+        if contenu.strip().startswith("<style>"):   # le style commun est déjà dans la page HTML
             return
         self.ajouter(contenu)
 
@@ -228,11 +226,9 @@ class Depliable(Bloc):
 
 
 class Page(Bloc):
-    courante = None
-
     def __init__(self, nom):
         super().__init__()
-        self.nom, self.accent = nom, "#6EA8FF"
+        self.nom = nom
 
 
 def faux_streamlit():
@@ -255,43 +251,41 @@ def faux_streamlit():
 # ---------------------------------------------------------------- assemblage de la page HTML
 CSS = """
 * {box-sizing: border-box;}
-body {margin: 0; background: radial-gradient(1100px 520px at 88% -8%, rgba(37,99,235,.13), transparent 62%), #0A0D13;
-      color: #E6EBF3; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5;}
-nav {position: fixed; top: 0; left: 0; bottom: 0; width: 250px; background: #070A0F; border-right: 1px solid #1A2333;
+body {margin: 0; background: #FFFFFF; color: #1F2328; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 15px; line-height: 1.5;}
+nav {position: fixed; top: 0; left: 0; bottom: 0; width: 250px; background: #F6F7F9; border-right: 1px solid #E3E5E8;
      padding: 22px 14px; overflow-y: auto;}
-nav h2 {font-size: 1.05rem; margin: 0 0 6px 0;}
-nav .sous-titre {color: #8A95A8; font-size: .8rem; margin-bottom: 18px;}
-nav a {display: block; color: #C9D1DE; text-decoration: none; padding: 8px 12px; border-radius: 10px; margin: 2px 0;
+nav h2 {font-size: 1.05rem; margin: 0 0 6px 0; color: #1F2328;}
+nav .sous-titre {color: #57606A; font-size: .8rem; margin-bottom: 18px;}
+nav a {display: block; color: #1F2328; text-decoration: none; padding: 8px 12px; border-radius: 8px; margin: 2px 0;
        font-size: .92rem;}
-nav a:hover {background: #111826;}
-nav a.actif {background: #131A26; color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 #3D8BFD;}
-main {margin-left: 250px; padding: 24px 32px 60px; max-width: 1400px;}
+nav a:hover {background: #ECEDEF;}
+nav a.actif {background: #E6EFFB; color: #2a78d6; font-weight: 600;}
+main {margin-left: 250px; padding: 28px 36px 60px; max-width: 1400px;}
 section {display: none;} section.visible {display: block;}
-h3 {font-family: Georgia, "Source Serif 4", serif; font-size: 1.35rem; margin: 26px 0 10px;
-    border-bottom: 3px solid var(--accent); display: inline-block; padding-bottom: 2px;}
+h3 {font-size: 1.15rem; font-weight: 600; color: #1F2328; margin: 28px 0 10px;}
 .texte p, .legende p {margin: 6px 0;} .texte ul {margin: 6px 0 6px 20px; padding: 0;}
-.legende {color: #9AA6B8; font-size: .86rem;}
-code {background: #1A2232; padding: 1px 5px; border-radius: 4px;}
+.legende {color: #57606A; font-size: .86rem;}
+code {background: #F6F7F9; border: 1px solid #E3E5E8; padding: 0 4px; border-radius: 4px;}
 .rangee {display: flex; gap: 16px; align-items: flex-start;} .colonne {min-width: 0;}
-.metrique {background: #111826; border: 1px solid #1F2A3B; border-left: 6px solid var(--accent); border-radius: 14px;
-           padding: 12px 16px; margin: 6px 0;}
-.metrique .etiquette-m {color: #9AA6B8; font-weight: 600; font-size: .88rem;}
-.metrique .valeur {color: var(--accent); font-size: 1.7rem; font-weight: 600; line-height: 1.25;
+.metrique {background: #FFFFFF; border: 1px solid #E3E5E8; border-radius: 10px; padding: 12px 16px; margin: 6px 0;}
+.metrique .etiquette-m {color: #57606A; font-size: .88rem;}
+.metrique .valeur {color: #1F2328; font-size: 1.6rem; font-weight: 600; line-height: 1.25;
                    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-.graphique {background: #10151F; border: 1px solid #1F2A3B; border-radius: 14px; padding: 6px 8px; margin: 8px 0;}
-.tableau {overflow-x: auto; margin: 8px 0; border: 1px solid #1F2A3B; border-radius: 12px;}
+.graphique {background: #FFFFFF; border: 1px solid #E3E5E8; border-radius: 10px; padding: 6px 8px; margin: 8px 0;}
+.tableau {overflow-x: auto; margin: 8px 0; border: 1px solid #E3E5E8; border-radius: 10px;}
 .tableau table {border-collapse: collapse; width: 100%; font-size: .86rem;}
-.tableau th {background: #131A26; color: #C9D1DE; text-align: left; padding: 7px 10px; font-weight: 600;}
-.tableau td {padding: 6px 10px; border-top: 1px solid #1A2333;}
-.tableau tr:hover td {background: #0F1520;}
-.encadre {border-radius: 12px; padding: 10px 14px; margin: 10px 0;}
-.encadre.info {background: rgba(61,139,253,.12); border: 1px solid rgba(61,139,253,.35);}
-.encadre.attention {background: rgba(255,169,77,.12); border: 1px solid rgba(255,169,77,.35);}
-.reglage {color: #AEB8C8; font-size: .88rem; margin: 6px 0;} .reglage em {color: #7D8796; font-size: .8rem;}
-details {background: #111826; border: 1px solid #1F2A3B; border-radius: 12px; padding: 8px 14px; margin: 10px 0;}
+.tableau th {background: #F6F7F9; color: #1F2328; text-align: left; padding: 7px 10px; font-weight: 600;}
+.tableau td {padding: 6px 10px; border-top: 1px solid #ECEDEF;}
+.tableau tr:hover td {background: #F9FAFB;}
+.encadre {border-radius: 10px; padding: 10px 14px; margin: 10px 0;}
+.encadre.info {background: #EEF4FC; border: 1px solid #C9DCF5;}
+.encadre.attention {background: #FFF6E5; border: 1px solid #F2D49B;}
+.reglage {color: #57606A; font-size: .88rem; margin: 6px 0;} .reglage em {color: #898781; font-size: .8rem;}
+details {background: #FFFFFF; border: 1px solid #E3E5E8; border-radius: 10px; padding: 8px 14px; margin: 10px 0;}
 summary {cursor: pointer; font-weight: 600;}
-.lien-page {display: inline-block; margin: 8px 0 4px; color: var(--accent); text-decoration: none; font-weight: 600;}
-.note {color: #7D8796; font-size: .8rem; margin-top: 40px; border-top: 1px dashed #263043; padding-top: 10px;}
+.lien-page {display: inline-block; margin: 8px 0 4px; color: #2a78d6; text-decoration: none; font-weight: 600;}
+.note {color: #898781; font-size: .8rem; margin-top: 40px; border-top: 1px solid #E3E5E8; padding-top: 10px;}
 @media (max-width: 900px) {nav {position: static; width: auto;} main {margin-left: 0; padding: 16px;}
                            .rangee {flex-direction: column;} .colonne {width: 100%;}}
 """
@@ -315,10 +309,9 @@ def main():
     sections, menu = [], []
     for nom, titre in PAGES:
         page = Page(nom)
-        Page.courante = page
         with page:
             runpy.run_path(str(DOSSIER / "pages" / f"{nom}.py"), run_name="__main__")
-        sections.append(f'<section id="{nom}" style="--accent:{page.accent}">{page.html_()}</section>')
+        sections.append(f'<section id="{nom}">{page.html_()}</section>')
         menu.append(f'<a href="#{nom}" data-page="{nom}" onclick="ouvrir(\'{nom}\'); return false;">{titre}</a>')
         print("page exportée :", titre)
 
@@ -330,10 +323,10 @@ def main():
 <style>{style_commun}{CSS}</style>
 <script>{plotly_js}</script>
 </head><body>
-<nav><h2>⚙️ Pronostic de roulements</h2>
+<nav><h2>Pronostic de roulements</h2>
 <div class="sous-titre">Étude comparative de pronostic de défaillance — données FEMTO-ST / PRONOSTIA (IEEE PHM 2012)</div>
 {''.join(menu)}
-<div class="signature">Projet de Fiabilité et Maintenance<br>ENSIT · GMAM 3 · 2026–2027</div></nav>
+<div class="signature">ENSIT · GMAM 3 · 2026–2027 — Farah Belghith, Rami Kammoun, Selim Najjar</div></nav>
 <main>{''.join(sections)}
 <div class="note">Version hors ligne du dashboard Streamlit : les graphiques sont interactifs (zoom, survol, légende),
 les menus et curseurs sont fixés à leur valeur par défaut.</div></main>

@@ -8,8 +8,7 @@ from commun import COULEURS_MODELES, DEGRADE, ENCRE, ENCRE_2, FOND, SAIN, charge
 
 entete("Comparaison des modèles",
        "Deux protocoles sur les 11 roulements de test : (1) toute la phase de dégradation, à partir du FPT ; "
-       "(2) le protocole officiel du challenge, une seule prédiction à l'instant de troncature.",
-       "comparaison", "Sprint 4 · Évaluation")
+       "(2) le protocole officiel du challenge, une seule prédiction à l'instant de troncature.")
 
 rul = charger("rul.json")
 metriques = pd.DataFrame(rul["metriques"])
@@ -46,8 +45,8 @@ st.caption("Barres d'erreur : intervalles de confiance à 95 % par bootstrap (on
 st.markdown("**RMSE par roulement (minutes)**")
 valeurs = np.array([rul["par_roulement"][n]["rmse_min"] for n in noms])
 fig = go.Figure(go.Heatmap(z=np.log10(valeurs + 1), x=rul["roulements"], y=noms, text=valeurs,
-                           texttemplate="%{text:.1f}", textfont=dict(color="#FFFFFF"), showscale=False,
-                           colorscale=[[0, "#121C2E"], [1, "#2F6FD0"]],   # plus l'erreur est grande, plus c'est vif
+                           texttemplate="%{text:.1f}", showscale=False,   # couleur du texte choisie par Plotly
+                           colorscale=[[0, "#F3F7FC"], [1, "#2a78d6"]],   # plus l'erreur est grande, plus c'est foncé
                            hovertemplate="%{y} — %{x} : %{text:.1f} min<extra></extra>"))
 styliser(fig, hauteur=330, legende=False)
 fig.update_layout(hovermode="closest")

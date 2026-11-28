@@ -8,7 +8,7 @@ from commun import BLEU_TRANSPARENT, COULEURS_MODELES, ENCRE, FOND, charger, ent
 
 entete("Pronostic de la durée de vie résiduelle",
        "Avant le FPT, le roulement paraît sain : seule la fiabilité de la population (B10 conditionnel) peut estimer sa RUL. "
-       "Après le FPT, les modèles utilisent les mesures vibratoires.", "pronostic", "Sprint 3 · Modèles")
+       "Après le FPT, les modèles utilisent les mesures vibratoires.")
 
 rul = charger("rul.json")
 noms_modeles = rul["modeles"]

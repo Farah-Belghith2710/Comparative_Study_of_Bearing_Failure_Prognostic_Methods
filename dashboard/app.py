@@ -19,8 +19,8 @@ pages = [
 ]
 
 with st.sidebar:
-    st.markdown("### Pronostic de roulements")
-    st.caption("Étude comparative de pronostic de défaillance - données FEMTO-ST / PRONOSTIA (IEEE PHM 2012)")
-    st.html('<div class="signature">Projet de Sureté de Fonctionnement<br>ENSIT · GMAM 3 · 2026–2027</div>')
+    st.markdown("**Pronostic de roulements**")
+    st.caption("Étude comparative de pronostic de défaillance — données FEMTO-ST / PRONOSTIA (IEEE PHM 2012)")
+    st.html('<div class="signature">ENSIT · GMAM 3 · 2026–2027 — Farah Belghith, Rami Kammoun, Selim Najjar</div>')
 
 st.navigation(pages).run()

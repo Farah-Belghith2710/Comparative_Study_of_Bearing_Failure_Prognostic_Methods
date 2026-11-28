@@ -8,7 +8,7 @@ from commun import (CATEGORIES, DEGRADE, DISCRET, ENCRE, ENCRE_2, FOND, NEUTRE, 
 
 entete("Santé des roulements et premier défaut",
        "Chaque feature est divisée par son niveau à l'état sain (fichiers 31 à 150), puis on prend le logarithme : "
-       "0 = comme à l'état sain, quelle que soit la condition opératoire.", "sante", "Sprint 2 · Santé")
+       "0 = comme à l'état sain, quelle que soit la condition opératoire.")
 
 sante = charger("sante.json")
 rul = charger("rul.json")
@@ -51,7 +51,7 @@ if ligne_tab["ensemble"] == "test":
 styliser(fig, hauteur=380, titre_x="temps (min)", titre_y="log(RMS / RMS sain)")
 st.plotly_chart(fig)
 st.caption("Zones grises : fausses alarmes annulées ; zone orange : défaut confirmé. Pointillés horizontaux : "
-           "seuils 3 σ de chaque axe. Trait blanc vertical : FPT retenu.")
+           "seuils 3 σ de chaque axe. Trait noir vertical : FPT retenu.")
 
 # ---------------------------------------------------------------- sensibilité au seuil
 with st.expander("Et si on change le seuil ? (2 à 5 σ)", icon=":material/tune:"):
