@@ -3,7 +3,7 @@
 **Module :** Sûreté de fonctionnement et maintenance · **Encadrant :** M. Fayçal Ben Hmida · ENSIT, GMAM 3
 **Équipe :** Farah Belghith, Rami Kammoun, Selim Najjar
 **Données :** FEMTO-ST / PRONOSTIA, challenge IEEE PHM 2012 (17 roulements, 3 conditions opératoires)
-**Livrables :** pipeline Python en 4 sprints, 23 figures, dashboard interactif en 7 pages (Streamlit)
+**Livrables :** pipeline Python en 4 sprints, 23 figures, dashboard interactif en 8 pages (Streamlit), données synthétiques de maintenance (parc simulé, 4 types de maintenance, indices FMDS)
 
 **Question étudiée :** à partir des vibrations d'un roulement, peut-on prédire sa durée de vie résiduelle (RUL, *Remaining Useful Life*) ? Et quelle famille de modèles marche le mieux : fiabilité de la population, modèle stochastique, machine learning classique ou deep learning ?
 
@@ -12,7 +12,7 @@
 ## 1. Lancer le dashboard (2 minutes)
 
 Les résultats sont **déjà calculés** (dossier `results/`). Il suffit de Python et de 4 bibliothèques.
-Dans VS Code : *Fichier → Ouvrir le dossier* (`Projet_FM`), puis *Terminal → Nouveau terminal* :
+Dans VS Code : *Fichier → Ouvrir le dossier* (`Comparative_Study_of_Bearing_Failure_Prognostic_Methods`), puis *Terminal → Nouveau terminal* :
 
 ```bash
 pip install streamlit plotly pandas numpy
@@ -20,6 +20,8 @@ streamlit run dashboard/app.py
 ```
 
 Le dashboard s'ouvre sur **http://localhost:8501**. Lancer la commande depuis le dossier du projet (pour que le thème de `.streamlit/config.toml` soit appliqué).
+
+**Sans Python (version hors ligne) :** télécharger `dashboard_hors_ligne/index.html` et l'ouvrir dans un navigateur. Les graphiques restent interactifs ; les curseurs et menus sont fixés à leur valeur par défaut. Pour la refaire : `python dashboard/exporter_html.py`.
 
 ### Recalculer les résultats (optionnel)
 
@@ -29,6 +31,7 @@ python 2_lancer_pipeline.py            # sprints 2 à 4 -> results/   (7 à 10 m
 python 2_lancer_pipeline.py --rapide   # 1 à 3 min : sans recherche d'hyperparamètres pour le deep learning
 python 4_analyses_complementaires.py   # vraisemblance, covariables, données simulées, XAI, économie (~5 min)
 python 3_figures_rapport.py            # -> figures/ (23 figures PNG, 300 dpi, ~15 s)
+python 5_maintenance_synthetique.py    # parc simulé : 4 types de maintenance, FMDS -> results/maintenance_*  (quelques secondes)
 ```
 
 - TensorFlow est **optionnel** : s'il n'est pas installé, l'étape 2 tourne quand même, sans le LSTM ni le CNN 1D.
@@ -51,10 +54,10 @@ python 1_extraire_features.py          # -> data/processed/   (3 à 10 min selon
 ### Lancer les tests
 
 ```bash
-python -m pytest                       # 29 tests, environ 1 minute
+python -m pytest                       # 37 tests, moins d'une minute
 ```
 
-Les tests vérifient les fonctions sur des cas dont on connaît la réponse à la main : score du challenge, RMS d'une sinusoïde, kurtosis d'un bruit gaussien (= 3), bande d'ondelettes d'une sinusoïde à 2,4 kHz, détection du FPT et annulation d'un transitoire, Weibull avec β = 1 (loi exponentielle), B10, L10, processus de Wiener à dérive constante, coût d'une stratégie de maintenance. Ils ouvrent aussi chacune des 7 pages du dashboard.
+Les tests vérifient les fonctions sur des cas dont on connaît la réponse à la main : score du challenge, RMS d'une sinusoïde, kurtosis d'un bruit gaussien (= 3), bande d'ondelettes d'une sinusoïde à 2,4 kHz, détection du FPT et annulation d'un transitoire, Weibull avec β = 1 (loi exponentielle), B10, L10, processus de Wiener à dérive constante, coût d'une stratégie de maintenance. Pour le parc simulé : même graine → même journal, règles de chaque stratégie, lois de Weibull et log-normale retrouvées sur un grand parc (500 machines pendant 20 ans), disponibilité A = MUT / (MUT + MDT) et coût par heure de la page 5. Ils ouvrent aussi chacune des 8 pages du dashboard.
 
 ---
 
@@ -75,14 +78,19 @@ src/
   rul_deep.py      Sprint 3  LSTM et CNN 1D (Keras)
   evaluation.py    Sprint 4  RMSE, MAE, score PHM asymétrique, intervalles bootstrap
   economie.py      Sprint 4  coût par heure des stratégies de maintenance, âge optimal T*
+  maintenance.py   Complément parc simulé : 4 types de maintenance, journal GMAO, MTBF, MTTR, disponibilité, FMDS
 1_extraire_features.py       étape 1 : fichiers bruts -> data/processed/
 2_lancer_pipeline.py         étape 2 : sprints 2, 3 et 4 -> results/
 3_figures_rapport.py         étape 3 : results/ -> figures/
 4_analyses_complementaires.py étape 4 : vraisemblance, covariables, données simulées, sensibilité, XAI, tests, économie
+5_maintenance_synthetique.py étape 5 : parc simulé -> results/maintenance_journal.csv et maintenance_kpi.json
 results/                     JSON et CSV lus par le dashboard et par le script des figures (complements.json : étape 4)
 figures/                     les 23 figures du rapport
-dashboard/                   app.py (navigation), commun.py (chargement, couleurs, style), pages/ (7 pages)
-tests/                       test_projet.py (fonctions), test_dashboard.py (chaque page du dashboard)
+dashboard/                   app.py (navigation), commun.py (chargement, couleurs, style), pages/ (8 pages),
+                             exporter_html.py (version hors ligne)
+dashboard_hors_ligne/        index.html : tout le dashboard dans un seul fichier, sans Python
+tests/                       test_projet.py (fonctions), test_dashboard.py (chaque page du dashboard),
+                             test_maintenance.py (parc simulé)
 rapport/                     rapport LaTeX (main.tex, chapitres/, references.bib pour Zotero) et le PDF compilé
 ```
 
@@ -206,15 +214,76 @@ Deux protocoles sur les 11 roulements de test :
 | Explicabilité (XAI) | les modèles ML s'appuient surtout sur les énergies de bandes d'ondelettes (1,6 à 9,6 kHz), pas seulement sur le temps depuis le FPT |
 | Économie | coût par heure : correctif 1,14 u/h, préventif à T* = 224 min 0,84, conditionnel 0,64, **prédictif Wiener 0,60 (−47 %)** |
 
+### 3.7 Maintenance d'un parc simulé (données synthétiques, indices FMDS)
+
+**Pourquoi.** PRONOSTIA ne contient que des essais de vie : ni temps de réparation, ni historique de maintenance. On ne peut donc pas y calculer la maintenabilité ni la disponibilité, ni comparer les types de maintenance du cours. On fabrique des données synthétiques : un parc de 30 machines identiques « vit » 5 ans (du 01/01/2021 au 31/12/2025) avec les lois estimées sur PRONOSTIA, plus des hypothèses de maintenance. Chaque type de maintenance est appliqué aux **mêmes roulements** (tous les tirages d'une machine sont faits une seule fois au départ), et on lit le journal des interventions comme dans une GMAO.
+
+**Hypothèses** (toutes dans `src/maintenance.py`, dictionnaire `PARAMETRES`) :
+
+| Paramètre | Valeur | Origine |
+|---|---|---|
+| Parc | 30 machines identiques (1 roulement critique chacune), en marche 24 h/24 | hypothèse |
+| Historique | 5 ans, du 01/01/2021 au 31/12/2025 | hypothèse |
+| Échelle de temps | 1 min d'essai accéléré = 24 h de service (même β, η × 24) | hypothèse |
+| Durée de vie (Weibull) | β = 1,85, η = 422 min d'essai, soit 422 jours | PRONOSTIA (`fiabilite.json`) |
+| Phase de dégradation P-F (Wiener) | dérive μ ~ N(0,281 ; 0,276) par min, seuil D ~ N(3,34 ; 0,63), bruit σ = 0,2445 ; durée = temps de premier passage, loi inverse gaussienne (médiane ≈ 11 jours) | PRONOSTIA (`rul.json`) |
+| Attente après une panne | 12 h (pièce + technicien) | hypothèse |
+| Réparation après panne (TTR) | log-normale, médiane 8 h, σ(ln) = 0,5 | hypothèse |
+| Remplacement planifié | log-normale, médiane 2 h, σ(ln) = 0,3 | hypothèse |
+| Délai logistique après une alarme | 48 h (la machine continue de tourner) | hypothèse |
+| Inspection vibratoire | tous les 7 jours, à dates fixes | hypothèse |
+| Coûts (1 u = un remplacement planifié) | Cp = 1 u, Cc = 5 u, une inspection = 0,01 u | hypothèse |
+| Âge du remplacement systématique T* | 224 jours (`src/economie.age_optimal` avec β, η, Cp, Cc) | calculé |
+| Erreur du pronostic | RUL estimée = vraie RUL × exp(0,2·z), z ~ N(0, 1) | hypothèse |
+| Marge de sécurité (prévisionnelle) | 30 % de la RUL estimée | hypothèse |
+| Hasard | graine 42 | hypothèse |
+
+**Les 4 types de maintenance (norme NF EN 13306)**, appliqués à chaque roulement :
+- **Corrective (curative)** : on attend la panne.
+- **Préventive systématique** : remplacement à l'âge T* (ou à la panne si elle arrive avant).
+- **Préventive conditionnelle** : le défaut est vu à la première inspection après son apparition (règle des 3 σ du FPT), puis remplacement après le délai logistique, sauf si la panne arrive avant.
+- **Préventive prévisionnelle** : même surveillance, mais à l'alarme le pronostic donne la RUL ; remplacement à alarme + max(délai, (1 − marge) × RUL estimée), sauf si la panne arrive avant.
+
+**Résultats du cas par défaut** (`results/maintenance_kpi.json`) :
+
+| Stratégie | Pannes | Préventifs | Roulements | Inspections | MTBF (j) | MTTR (h) | Disponibilité | Arrêt (h/machine/an) | Coût (u/machine/an) | Vie perdue (j) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Corrective | 127 | 0 | 127 | 0 | 430 | 9,9 | 99,79 % | 18,6 | 4,23 | 0 |
+| Préventive systématique | 55 | 194 | 249 | 0 | 995 | 3,9 | 99,88 % | 11,0 | 3,13 | 233,2 |
+| **Préventive conditionnelle** | 23 | 113 | 136 | 7 795 | 2 380 | 3,6 | **99,94 %** | **5,1** | **2,04** | 49,9 |
+| Préventive prévisionnelle | 29 | 101 | 130 | 7 792 | 1 888 | 4,0 | 99,93 % | 5,8 | 2,16 | 17,7 |
+
+MTBF = temps de marche / nombre de pannes ; MTTR = durée moyenne d'une intervention ; vie perdue = vie restante gaspillée en moyenne par remplacement préventif (la simulation connaît la vraie durée de vie).
+
+**Indices FMDS** (méthodes du cours, sur le journal de la stratégie corrective) :
+- **Fiabilité** : loi de Weibull réestimée par maximum de vraisemblance avec censure (127 pannes, 30 durées censurées) : β = 1,89 (vrai 1,85), η = 452 jours (vrai 422) ; papier de Weibull avec Kaplan-Meier. Avec la conditionnelle ou la prévisionnelle, η est très surestimé (1 162 et 941 jours) : les roulements sont retirés juste avant la panne, la censure n'est plus indépendante de leur état.
+- **Maintenabilité** : loi log-normale des TTR après panne : MTTR = exp(μ + σ²/2) = 10,0 h (vrai 9,1 h), t90 = 16,8 h ; test de Kolmogorov-Smirnov : écart maximal 0,063 < 1,36/√127 = 0,121, loi acceptée au risque 5 %.
+- **Disponibilité** : A = MUT / (MUT + MDT), avec MUT = MTTF de Weibull = 9 000 h (375 jours) et MDT = 21,9 h : **99,76 %**, contre **99,79 %** simulés en corrective (processus de renouvellement).
+- **Sécurité** : non quantifiée, faute de données sur la gravité des pannes.
+
+**Lecture.**
+- Surveiller les roulements (conditionnelle) divise le coût par deux par rapport à la corrective (2,04 contre 4,23 u par machine et par an), avec 23 pannes au lieu de 127 et 5,1 h d'arrêt par machine et par an au lieu de 18,6.
+- La systématique (T* = 224 jours) fait passer les pannes de 127 à 55, mais consomme deux fois plus de roulements (249) et gaspille 233 jours de vie par remplacement.
+- La prévisionnelle attend toujours au moins autant que la conditionnelle : elle a au moins autant de pannes (29 contre 23) mais gaspille moins de vie (17,7 jours contre 49,9). Avec une marge de 30 % et σe = 0,2, les pannes en plus coûtent plus cher que les roulements économisés ; les curseurs de la page 6 montrent quand elle devient gagnante (marge plus grande, pronostic plus précis).
+- Intervalle d'inspection (conditionnelle) : une mesure par jour coûte 4,56 u par machine et par an (54 780 inspections), une par mois 2,65 u (61 pannes) ; le minimum est autour d'une par semaine (2,04 u).
+
+**Régénérer.** `python 5_maintenance_synthetique.py` (quelques secondes) écrit `results/maintenance_journal.csv` (642 interventions, toutes stratégies, colonne `strategie`) et `results/maintenance_kpi.json` (hypothèses, indicateurs, FMDS), et affiche le tableau. La page 6 du dashboard refait la même simulation en direct, avec des curseurs.
+
+**Limites.**
+- Les temps de réparation, délais, coûts et l'échelle 1 min d'essai = 1 jour sont des **hypothèses**, pas des mesures : ce n'est **pas un vrai parc**. Les chiffres illustrent la méthode ; ils ne remplacent pas l'historique d'une vraie GMAO.
+- Machines identiques, conditions constantes, un seul roulement critique par machine.
+- Inspection parfaite (le défaut est vu à la première mesure, sans fausse alarme) et erreur du pronostic supposée log-normale.
+- La durée P-F vient du modèle de Wiener appris sur 6 roulements : certains roulements ont une phase de dégradation plus longue que leur vie et sont détectés dès la pose.
+
 **Perspectives.** Modèle de dégradation exponentiel ou filtre particulaire, seuil de défaillance appris par condition, intervalles calibrés (prédiction conforme), GRU et TCN, apprentissage par transfert entre conditions opératoires (voir Dhungana et al., 2025), autres covariables (température).
 
 ---
 
 ## 4. Pages du dashboard
 
-Le dashboard est en thème sombre (noir et bleu) : chaque page a sa nuance de bleu et commence par un bandeau qui résume ce qu'elle montre.
+Le dashboard est en thème clair (fond blanc, un seul bleu d'accent) : chaque page commence par son titre et une phrase qui résume ce qu'elle montre, puis les chiffres clés et les graphiques.
 
-1. **Vue d'ensemble :** chiffres clés, la démarche en cartes de couleur, durées de vie des 17 roulements, classement des modèles avec intervalles de confiance.
+1. **Vue d'ensemble :** chiffres clés, la démarche en cartes, durées de vie des 17 roulements, classement des modèles avec intervalles de confiance.
 2. **Données et fiabilité :**
    - tableau des 17 roulements et contrôle qualité
    - signal brut et filtré d'un roulement au choix, évolution du RMS et du kurtosis
@@ -224,7 +293,8 @@ Le dashboard est en thème sombre (noir et bleu) : chaque page a sa nuance de bl
 4. **Pronostic de la RUL :** courbes de RUL de chaque roulement de test pour tous les modèles (avec l'intervalle du Wiener), prédiction à la troncature, hyperparamètres retenus.
 5. **Comparaison des modèles :** les deux protocoles, RMSE par roulement, couverture de l'intervalle du Wiener, fonction de score, coût de calcul, tableau récapitulatif, explicabilité (XAI), covariables dans les modèles ML.
 6. **Décision et économie :** curseurs pour changer les coûts, le délai d'intervention et le seuil de décision ; coût par heure de chaque stratégie, âge optimal T*, effet du seuil (tout est recalculé en direct).
-7. **Tests et validation :** les six types de tests, données simulées (Weibull et Wiener), tests statistiques, liste des tests automatiques.
+7. **Maintenance d'un parc simulé :** curseurs (machines, années, intervalle d'inspection, coût d'une panne, erreur du pronostic, marge) et tableau de toutes les hypothèses ; comparaison des 4 types de maintenance (coût, pannes, heures d'arrêt) et coût de la conditionnelle selon l'intervalle d'inspection ; zoom sur une stratégie (indicateurs et frise des interventions) ; indices FMDS (papier de Weibull, maintenabilité M(t), disponibilité) ; journal GMAO téléchargeable en CSV ; définitions de la norme NF EN 13306.
+8. **Tests et validation :** les six types de tests, données simulées (Weibull et Wiener), tests statistiques, liste des tests automatiques.
 
 ## 5. Figures du rapport (`figures/`)
 
