@@ -5,3 +5,10 @@ __pycache__/
 .pytest_cache/
 .venv/
 .ipynb_checkpoints/
+
+# documents d'autres personnes (articles, rapport d'un autre groupe) : ne jamais les publier
+articles/
+# mes copies personnelles à la racine
+/index.html
+/rapport_projet_FM.pdf
+/Rapport_Overleaf.zip

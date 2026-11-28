@@ -9,14 +9,12 @@ La norme NF EN 13306 \cite{nf13306} distingue trois grandes stratégies de maint
 
 \begin{table}[H]
 \centering\small
-\begin{tabularx}{\linewidth}{lYYY}
-\toprule
-Stratégie & Principe & Avantage & Inconvénient \\
-\midrule
-Corrective & on répare après la panne & rien à surveiller & arrêt imprévu, dégâts, coût élevé \\
-Préventive systématique & on remplace à un âge fixé & facile à planifier & on jette des pièces encore bonnes \\
-Conditionnelle et prévisionnelle & on mesure l'état et on prévoit la panne & on intervient au bon moment & capteurs, données et modèles nécessaires \\
-\bottomrule
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.9cm}|Y|Y|Y|}
+\hline
+\textbf{Stratégie} & \textbf{Principe} & \textbf{Avantage} & \textbf{Inconvénient} \\ \hline
+Corrective & on répare après la panne & rien à surveiller & arrêt imprévu, dégâts, coût élevé \\ \hline
+Préventive systématique & on remplace à un âge fixé & facile à planifier & on jette des pièces encore bonnes \\ \hline
+Conditionnelle et prévisionnelle & on mesure l'état et on prévoit la panne & on intervient au bon moment & capteurs, données et modèles nécessaires \\ \hline
 \end{tabularx}
 \caption[Stratégies de maintenance (NF EN 13306)]{Les trois stratégies de maintenance (NF EN 13306).}
 \label{tab:strategies}
@@ -26,19 +24,17 @@ Conditionnelle et prévisionnelle & on mesure l'état et on prévoit la panne & 
 
 La norme ISO 13374 \cite{iso13374} découpe la surveillance d'une machine en six blocs de traitement. Le tableau~\ref{tab:iso} montre que notre chaîne suit ces six blocs dans l'ordre : le projet a la forme d'un vrai système industriel de surveillance, du capteur jusqu'à l'aide à la décision.
 
-\begin{table}[H]
+\begin{table}[tbp]
 \centering\small
-\begin{tabularx}{\linewidth}{lY}
-\toprule
-Bloc ISO 13374 & Dans notre projet \\
-\midrule
-1. Acquisition des données & 2 accéléromètres, 25,6 kHz, 0,1 s toutes les 10 s \\
-2. Traitement des données & filtrage, 36 indicateurs de vibration (features) \\
-3. Détection d'état & premier défaut par la règle des 3 $\sigma$ \\
-4. Évaluation de la santé & indicateur de santé (HI) \\
-5. Pronostic & RUL prédite par 7 méthodes, avec incertitude \\
-6. Aide à la décision & quand remplacer le roulement, et combien on économise \\
-\bottomrule
+\begin{tabularx}{\linewidth}{|l|Y|}
+\hline
+\textbf{Bloc ISO 13374} & \textbf{Dans notre projet} \\ \hline
+1. Acquisition des données & 2 accéléromètres, 25,6 kHz, 0,1 s toutes les 10 s \\ \hline
+2. Traitement des données & filtrage, 36 indicateurs de vibration (features) \\ \hline
+3. Détection d'état & premier défaut par la règle des 3 $\sigma$ \\ \hline
+4. Évaluation de la santé & indicateur de santé (HI) \\ \hline
+5. Pronostic & RUL prédite par 7 méthodes, avec incertitude \\ \hline
+6. Aide à la décision & quand remplacer le roulement, et combien on économise \\ \hline
 \end{tabularx}
 \caption[Blocs de la norme ISO 13374 dans le projet]{Les six blocs de la norme ISO 13374 dans notre projet.}
 \label{tab:iso}
@@ -60,16 +56,14 @@ Sur PRONOSTIA, l'étude comparative récente de Dhungana et al. \cite{dhungana20
 Le banc PRONOSTIA use un roulement plus vite que la normale grâce à une forte charge radiale \cite{nectoux2012}. Deux accéléromètres (horizontal et vertical) enregistrent 0,1 s de signal (2 560 points à 25,6 kHz) toutes les 10 s, et l'essai s'arrête quand la vibration dépasse 20 g. Le tableau~\ref{tab:conditions} donne les trois conditions et le découpage des roulements.
 
 \begin{table}[H]
-\centering\small
-\begin{tabular}{cccll}
-\toprule
-Condition & Vitesse & Charge & Apprentissage (complets) & Test (arrêtés avant la fin) \\
-\midrule
-1 & 1 800 tr/min & 4 000 N & Bearing1\_1, Bearing1\_2 & Bearing1\_3 à Bearing1\_7 \\
-2 & 1 650 tr/min & 4 200 N & Bearing2\_1, Bearing2\_2 & Bearing2\_3 à Bearing2\_7 \\
-3 & 1 500 tr/min & 5 000 N & Bearing3\_1, Bearing3\_2 & Bearing3\_3 \\
-\bottomrule
-\end{tabular}
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{|c|c|c|Y|Y|}
+\hline
+\textbf{Condition} & \textbf{Vitesse} & \textbf{Charge} & \textbf{Apprentissage (complets)} & \textbf{Test (arrêtés avant la fin)} \\ \hline
+1 & 1 800 tr/min & 4 000 N & Bearing1\_1, Bearing1\_2 & Bearing1\_3 à Bearing1\_7 \\ \hline
+2 & 1 650 tr/min & 4 200 N & Bearing2\_1, Bearing2\_2 & Bearing2\_3 à Bearing2\_7 \\ \hline
+3 & 1 500 tr/min & 5 000 N & Bearing3\_1, Bearing3\_2 & Bearing3\_3 \\ \hline
+\end{tabularx}
 \caption[Conditions opératoires et découpage des roulements]{Conditions opératoires et découpage des 17 roulements.}
 \label{tab:conditions}
 \end{table}
@@ -79,14 +73,12 @@ En fiabilité, on ne traite pas de la même façon un essai qui va jusqu'à la p
 
 \begin{table}[H]
 \centering\small
-\begin{tabularx}{\linewidth}{lYY}
-\toprule
-Type d'essai & Définition & Dans nos données \\
-\midrule
-Essai complet & on attend la panne & les 6 roulements d'apprentissage \\
-Essai censuré à droite & on arrête à une date fixée à l'avance, avant la panne & les 11 roulements de test, arrêtés à la troncature \\
-Essai accéléré & on use plus vite avec une charge forte & tout le banc (4 000 à 5 000 N) \\
-\bottomrule
+\begin{tabularx}{\linewidth}{|l|Y|Y|}
+\hline
+\textbf{Type d'essai} & \textbf{Définition} & \textbf{Dans nos données} \\ \hline
+Essai complet & on attend la panne & les 6 roulements d'apprentissage \\ \hline
+Essai censuré à droite & on arrête à une date fixée à l'avance, avant la panne & les 11 roulements de test, arrêtés à la troncature \\ \hline
+Essai accéléré & on use plus vite avec une charge forte & tout le banc (4 000 à 5 000 N) \\ \hline
 \end{tabularx}
 \caption[Types d'essais présents dans les données]{Les types d'essais présents dans les données.}
 \label{tab:essais}
@@ -97,7 +89,7 @@ Aucun fichier n'est incomplet et aucune valeur ne manque. Bearing1\_1 contient 3
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\linewidth]{figures/fig03_durees_de_vie.png}
+\includegraphics[width=0.64\linewidth]{figures/fig03_durees_de_vie.png}
 \caption[Durées de vie des 17 roulements]{Durées de vie des 17 roulements, instants de troncature du challenge et durée L10 des catalogues.}
 \label{fig:durees}
 \end{figure}

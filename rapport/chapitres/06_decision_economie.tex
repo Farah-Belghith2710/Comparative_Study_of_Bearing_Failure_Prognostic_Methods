@@ -9,16 +9,14 @@ Le jeu de données ne contient aucun coût : nous utilisons les hypothèses du t
 
 \begin{table}[H]
 \centering\small
-\begin{tabularx}{\linewidth}{lcY}
-\toprule
-Paramètre & Valeur & Signification \\
-\midrule
-Coût d'un remplacement planifié $C_p$ & 1 u & pièce et main-d'œuvre, intervention prévue \\
-Coût d'une panne $C_c$ & 5 u & intervention en urgence, arrêt de production, dégâts \\
-Coût d'une fausse alarme & 0,1 u & une inspection pour rien \\
-Délai d'intervention & 2 min & temps entre la décision et le remplacement (échelle de l'essai accéléré) \\
-Seuil de décision $s$ & 10 min & on remplace quand la RUL prédite passe sous $s$ \\
-\bottomrule
+\begin{tabularx}{\linewidth}{|l|c|Y|}
+\hline
+\textbf{Paramètre} & \textbf{Valeur} & \textbf{Signification} \\ \hline
+Coût d'un remplacement planifié $C_p$ & 1 u & pièce et main-d'œuvre, intervention prévue \\ \hline
+Coût d'une panne $C_c$ & 5 u & intervention en urgence, arrêt de production, dégâts \\ \hline
+Coût d'une fausse alarme & 0,1 u & une inspection pour rien \\ \hline
+Délai d'intervention & 2 min & temps entre la décision et le remplacement (échelle de l'essai accéléré) \\ \hline
+Seuil de décision $s$ & 10 min & on remplace quand la RUL prédite passe sous $s$ \\ \hline
 \end{tabularx}
 \caption[Hypothèses de l'analyse économique]{Hypothèses de l'analyse économique.}
 \label{tab:hypotheses}
@@ -30,13 +28,11 @@ Avec la loi de Weibull, le coût par heure $C(T)$ d'un remplacement à l'âge $T
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{lcccccc}
-\toprule
-Rapport $C_c / C_p$ & 1,5 & 2 & 3 & 5 & 7 & 10 \\
-\midrule
-Âge optimal $T^*$ (min) & 858 & 520 & 336 & 224 & 179 & 143 \\
-Gain théorique / correctif & 0 \% & 2 \% & 10 \% & 23 \% & 32 \% & 41 \% \\
-\bottomrule
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Rapport $C_c / C_p$} & \textbf{1,5} & \textbf{2} & \textbf{3} & \textbf{5} & \textbf{7} & \textbf{10} \\ \hline
+Âge optimal $T^*$ (min) & 858 & 520 & 336 & 224 & 179 & 143 \\ \hline
+Gain théorique / correctif & 0 \% & 2 \% & 10 \% & 23 \% & 32 \% & 41 \% \\ \hline
 \end{tabular}
 \caption[Âge optimal selon le rapport des coûts]{Sensibilité de l'âge optimal au rapport des coûts.}
 \label{tab:rapport}
@@ -55,23 +51,21 @@ Nous rejouons maintenant la vraie vie des 11 roulements de test avec chaque stra
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{lcccc}
-\toprule
-Stratégie & Coût (u/h) & Pannes (sur 11) & Vie gaspillée & Gain / correctif \\
-\midrule
-Corrective & 1,14 & 11 & 0 min & — \\
-Préventive à l'âge $T^*$ & 0,84 & 4 & 139 min & 26 \% \\
-Conditionnelle (dès le défaut) & 0,64 & 4 & 38 min & 44 \% \\
-\textbf{Prédictive (Wiener)} & \textbf{0,60} & 4 & 14 min & \textbf{47 \%} \\
-Prédictive (Wiener prudent, 5 \%) & 0,64 & 4 & 38 min & 44 \% \\
-Prédictive (forêt aléatoire) & 0,68 & 5 & 15 min & 40 \% \\
-Prédictive (SVR) & 0,69 & 5 & 18 min & 40 \% \\
-Prédictive (CNN 1D) & 0,70 & 5 & 26 min & 39 \% \\
-Prédictive (LSTM) & 0,73 & 5 & 41 min & 36 \% \\
-Prédictive (GPR) & 0,77 & 6 & 18 min & 32 \% \\
-Idéale (juste avant la panne) & 0,23 & 0 & 0 min & 80 \% \\
-\bottomrule
-\end{tabular}
+\begin{tabularx}{\linewidth}{|l|C|C|C|C|}
+\hline
+\textbf{Stratégie} & \textbf{Coût (u/h)} & \textbf{Pannes (sur 11)} & \textbf{Vie gaspillée} & \textbf{Gain / correctif} \\ \hline
+Corrective & 1,14 & 11 & 0 min & — \\ \hline
+Préventive à l'âge $T^*$ & 0,84 & 4 & 139 min & 26 \% \\ \hline
+Conditionnelle (dès le défaut) & 0,64 & 4 & 38 min & 44 \% \\ \hline
+\textbf{Prédictive (Wiener)} & \textbf{0,60} & 4 & 14 min & \textbf{47 \%} \\ \hline
+Prédictive (Wiener prudent, 5 \%) & 0,64 & 4 & 38 min & 44 \% \\ \hline
+Prédictive (forêt aléatoire) & 0,68 & 5 & 15 min & 40 \% \\ \hline
+Prédictive (SVR) & 0,69 & 5 & 18 min & 40 \% \\ \hline
+Prédictive (CNN 1D) & 0,70 & 5 & 26 min & 39 \% \\ \hline
+Prédictive (LSTM) & 0,73 & 5 & 41 min & 36 \% \\ \hline
+Prédictive (GPR) & 0,77 & 6 & 18 min & 32 \% \\ \hline
+Idéale (juste avant la panne) & 0,23 & 0 & 0 min & 80 \% \\ \hline
+\end{tabularx}
 \caption[Bilan économique des stratégies]{Bilan économique des stratégies sur les 11 roulements de test (vie gaspillée : moyenne sur les roulements remplacés avant la panne).}
 \label{tab:strategies-cout}
 \end{table}
@@ -90,25 +84,20 @@ Le tableau~\ref{tab:kpis} rassemble les indicateurs clés, de la fiabilité jusq
 
 \begin{table}[H]
 \centering\small
-\begin{tabularx}{\linewidth}{llY}
-\toprule
-Domaine & Indicateur & Valeur \\
-\midrule
-\multirow{3}{*}{Fiabilité} & MTTF & 375 min \\
-& B10 / B50 & 125 min [78 ; 234] / 346 min [219 ; 573] \\
-& Taux de défaillance à 300 min & 0,20 défaillance par heure \\
-\midrule
-\multirow{3}{*}{Détection} & Délai d'alerte médian (premier défaut → panne) & 7,8 min \\
-& Fausses alarmes annulées & 14 (sur 8 roulements parmi 17) \\
-& Tests dégradés à la troncature & 3 sur 11 \\
-\midrule
-\multirow{3}{*}{Pronostic} & Meilleure RMSE & 16,4 min (Wiener) \\
-& Meilleur score PHM & 0,084 (LSTM) \\
-& Couverture de l'intervalle à 90 \% & 54 \% (Wiener) \\
-\midrule
-\multirow{2}{*}{Économie} & Gain de la meilleure stratégie & $-47$ \% de coût par heure (Wiener prédictif) \\
-& Pannes évitées & 7 sur 11 (64 \%) \\
-\bottomrule
+\begin{tabularx}{\linewidth}{|l|l|Y|}
+\hline
+\textbf{Domaine} & \textbf{Indicateur} & \textbf{Valeur} \\ \hline
+\multirow{3}{*}{Fiabilité} & MTTF & 375 min \\ \cline{2-3}
+& B10 / B50 & 125 min [78 ; 234] / 346 min [219 ; 573] \\ \cline{2-3}
+& Taux de défaillance à 300 min & 0,20 défaillance par heure \\ \hline
+\multirow{3}{*}{Détection} & Délai d'alerte médian (premier défaut → panne) & 7,8 min \\ \cline{2-3}
+& Fausses alarmes annulées & 14 (sur 8 roulements parmi 17) \\ \cline{2-3}
+& Tests dégradés à la troncature & 3 sur 11 \\ \hline
+\multirow{3}{*}{Pronostic} & Meilleure RMSE & 16,4 min (Wiener) \\ \cline{2-3}
+& Meilleur score PHM & 0,084 (LSTM) \\ \cline{2-3}
+& Couverture de l'intervalle à 90 \% & 54 \% (Wiener) \\ \hline
+\multirow{2}{*}{Économie} & Gain de la meilleure stratégie & $-47$ \% de coût par heure (Wiener prédictif) \\ \cline{2-3}
+& Pannes évitées & 7 sur 11 (64 \%) \\ \hline
 \end{tabularx}
 \caption[Indicateurs clés de performance (KPIs)]{Indicateurs clés de performance du projet.}
 \label{tab:kpis}

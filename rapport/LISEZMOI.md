@@ -1,6 +1,8 @@
 # Rapport LaTeX — Pronostic de défaillance de roulements
 
-Rapport final du projet (30 pages, en français). Le PDF compilé est `Rapport_Pronostic_Roulements.pdf`.
+Rapport final du projet (30 pages, en français), mis en page comme le modèle de rapport de l'ENSIT
+(page de garde officielle, police Latin Modern, « Chapitre n », filets en haut et en bas de page).
+Le PDF compilé est `Rapport_Pronostic_Roulements.pdf`.
 
 ## Compiler sur Overleaf
 
@@ -11,8 +13,10 @@ Rapport final du projet (30 pages, en français). Le PDF compilé est `Rapport_P
 
 ## Ce qu'on modifie le plus souvent
 
-- **Noms de l'équipe** : `chapitres/00_titre.tex`, ligne `\newcommand{\equipe}{...}`.
-  Pour plusieurs noms : `\newcommand{\equipe}{Farah Belghith \\ Prénom Nom \\ Prénom Nom}`.
+- **Page de garde** : `chapitres/00_titre.tex`, en haut du fichier :
+  - noms de l'équipe : `\newcommand{\equipe}{...}`, un nom par ligne, séparés par `\\` ;
+  - date de dépôt : `\newcommand{\datedepot}{10-11-2026}` ;
+  - l'encadrant est dans le bloc « Encadrement » plus bas.
 - **Texte** : un fichier par chapitre dans `chapitres/`, dans l'ordre de `main.tex`.
 - **Figures** : dossier `figures/` (elles viennent de `3_figures_rapport.py` dans le projet Python).
 
@@ -29,5 +33,5 @@ Rapport final du projet (30 pages, en français). Le PDF compilé est `Rapport_P
 - `latexmk main.tex` (XeLaTeX grâce à `.latexmkrc`),
 - ou à la main : `xelatex main`, `bibtex main`, puis `xelatex main` deux fois.
 
-Polices : TeX Gyre Termes pour le texte (fournie avec toutes les distributions LaTeX) et Amiri pour
+Polices : Latin Modern pour le texte (fournie avec toutes les distributions LaTeX) et Amiri pour
 l'arabe (dossier `polices/`, licence libre OFL).

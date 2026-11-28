@@ -10,15 +10,13 @@ Le tableau~\ref{tab:lois} compare les quatre lois ajustées par maximum de vrais
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{lccc}
-\toprule
-Loi & Paramètres & Log-vraisemblance & AIC \\
-\midrule
-Exponentielle & 1 & $-44{,}35$ & 90,70 \\
-\textbf{Weibull} & 2 & $-42{,}98$ & 89,95 \\
-Log-normale & 2 & $-42{,}65$ & 89,31 \\
-Log-logistique & 2 & $-42{,}98$ & 89,96 \\
-\bottomrule
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Loi} & \textbf{Paramètres} & \textbf{Log-vraisemblance} & \textbf{AIC} \\ \hline
+Exponentielle & 1 & $-44{,}35$ & 90,70 \\ \hline
+\textbf{Weibull} & 2 & $-42{,}98$ & 89,95 \\ \hline
+Log-normale & 2 & $-42{,}65$ & 89,31 \\ \hline
+Log-logistique & 2 & $-42{,}98$ & 89,96 \\ \hline
 \end{tabular}
 \caption[Comparaison des lois par la vraisemblance]{Comparaison des lois de durée de vie (maximum de vraisemblance avec censure).}
 \label{tab:lois}
@@ -38,17 +36,15 @@ Le tableau~\ref{tab:fiabilite} donne les indicateurs, avec leurs intervalles de 
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{lcc}
-\toprule
-Indicateur & Valeur & IC 95 \% (bootstrap) \\
-\midrule
-Forme $\beta$ & 1,85 & [1,31 ; 3,37] \\
-Échelle $\eta$ & 422 min & [261 ; 732] min \\
-MTTF & 375 min & [232 ; 666] min \\
-B10 & 125 min & [78 ; 234] min \\
-B50 (médiane) & 346 min & [219 ; 573] min \\
-L10 des catalogues (conditions 1 / 2 / 3) & 556 / 524 / 341 min & — \\
-\bottomrule
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Indicateur} & \textbf{Valeur} & \textbf{IC 95 \% (bootstrap)} \\ \hline
+Forme $\beta$ & 1,85 & [1,31 ; 3,37] \\ \hline
+Échelle $\eta$ & 422 min & [261 ; 732] min \\ \hline
+MTTF & 375 min & [232 ; 666] min \\ \hline
+B10 & 125 min & [78 ; 234] min \\ \hline
+B50 (médiane) & 346 min & [219 ; 573] min \\ \hline
+L10 des catalogues (conditions 1 / 2 / 3) & 556 / 524 / 341 min & — \\ \hline
 \end{tabular}
 \caption[Indicateurs de fiabilité]{Indicateurs de fiabilité de la population (loi de Weibull).}
 \label{tab:fiabilite}
@@ -88,16 +84,14 @@ La figure~\ref{fig:fpt} montre la règle des 3 $\sigma$ sur deux roulements : le
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{ccccc}
-\toprule
-Seuil & Fausses alarmes & Délai d'alerte médian & Délai d'alerte moyen & Tests dégradés \\
-\midrule
-2 $\sigma$ & 25 & 8,0 min & 43,3 min & 3 \\
-\textbf{3 $\sigma$} & 14 & 7,8 min & 39,5 min & 3 \\
-4 $\sigma$ & 18 & 6,8 min & 30,6 min & 3 \\
-5 $\sigma$ & 11 & 6,8 min & 27,0 min & 3 \\
-\bottomrule
-\end{tabular}
+\begin{tabularx}{\linewidth}{|c|C|C|C|C|}
+\hline
+\textbf{Seuil} & \textbf{Fausses alarmes} & \textbf{Délai d'alerte médian} & \textbf{Délai d'alerte moyen} & \textbf{Tests dégradés} \\ \hline
+2 $\sigma$ & 25 & 8,0 min & 43,3 min & 3 \\ \hline
+\textbf{3 $\sigma$} & 14 & 7,8 min & 39,5 min & 3 \\ \hline
+4 $\sigma$ & 18 & 6,8 min & 30,6 min & 3 \\ \hline
+5 $\sigma$ & 11 & 6,8 min & 27,0 min & 3 \\ \hline
+\end{tabularx}
 \caption[Sensibilité au seuil de détection]{Sensibilité de la détection au seuil (17 roulements ; dernière colonne : roulements de test déjà dégradés à la troncature).}
 \label{tab:sensibilite}
 \end{table}
@@ -111,19 +105,17 @@ Le tableau~\ref{tab:resultats} résume les résultats sur les 11 roulements de t
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{lccccr}
-\toprule
-Méthode & RMSE (min) & MAE (min) & Score PHM & Score challenge & Apprentissage \\
-\midrule
-Fiabilité (B10) & 44,4 & 42,8 & 0,044 & 0,170 & — \\
-\textbf{Wiener} & \textbf{16,4} & \textbf{13,0} & 0,059 & \textbf{0,194} & < 0,1 s \\
-SVR & 20,0 & 17,1 & 0,059 & 0,175 & 6,5 s \\
-GPR & 18,3 & 15,3 & 0,064 & 0,171 & 6,6 s \\
-Forêt aléatoire & 23,0 & 18,1 & 0,059 & 0,169 & 14,3 s \\
-\textbf{LSTM} & 18,7 & 15,2 & \textbf{0,084} & 0,187 & 200 s \\
-CNN 1D & 17,9 & 15,3 & 0,063 & 0,169 & 142 s \\
-\bottomrule
-\end{tabular}
+\begin{tabularx}{\linewidth}{|l|C|C|C|C|C|}
+\hline
+\textbf{Méthode} & \textbf{RMSE (min)} & \textbf{MAE (min)} & \textbf{Score PHM} & \textbf{Score challenge} & \textbf{Temps de calcul} \\ \hline
+Fiabilité (B10) & 44,4 & 42,8 & 0,044 & 0,170 & — \\ \hline
+\textbf{Wiener} & \textbf{16,4} & \textbf{13,0} & 0,059 & \textbf{0,194} & < 0,1 s \\ \hline
+SVR & 20,0 & 17,1 & 0,059 & 0,175 & 6,5 s \\ \hline
+GPR & 18,3 & 15,3 & 0,064 & 0,171 & 6,6 s \\ \hline
+Forêt aléatoire & 23,0 & 18,1 & 0,059 & 0,169 & 14,3 s \\ \hline
+\textbf{LSTM} & 18,7 & 15,2 & \textbf{0,084} & 0,187 & 200 s \\ \hline
+CNN 1D & 17,9 & 15,3 & 0,063 & 0,169 & 142 s \\ \hline
+\end{tabularx}
 \caption[Résultats des sept méthodes]{Résultats des sept méthodes sur les 11 roulements de test.}
 \label{tab:resultats}
 \end{table}
@@ -152,19 +144,17 @@ Une méthode ne se juge pas seulement sur sa précision. Le tableau~\ref{tab:ben
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{lccccc}
-\toprule
-Méthode & Précision & Sécurité & Intervalle d'incertitude & Explicabilité & Calcul \\
-\midrule
-Fiabilité (B10) & -- & -- & population & ++ & ++ \\
-Wiener & ++ & + & oui & ++ & ++ \\
-SVR & + & + & non & -- & + \\
-GPR & + & + & possible & -- & + \\
-Forêt aléatoire & 0 & + & non & + & + \\
-LSTM & + & ++ & non & -- & -- \\
-CNN 1D & + & + & non & -- & -- \\
-\bottomrule
-\end{tabular}
+\begin{tabularx}{\linewidth}{|l|C|C|C|C|C|}
+\hline
+\textbf{Méthode} & \textbf{Précision} & \textbf{Sécurité} & \textbf{Intervalle d'incertitude} & \textbf{Explica\-bilité} & \textbf{Calcul} \\ \hline
+Fiabilité (B10) & -- & -- & population & ++ & ++ \\ \hline
+Wiener & ++ & + & oui & ++ & ++ \\ \hline
+SVR & + & + & non & -- & + \\ \hline
+GPR & + & + & possible & -- & + \\ \hline
+Forêt aléatoire & 0 & + & non & + & + \\ \hline
+LSTM & + & ++ & non & -- & -- \\ \hline
+CNN 1D & + & + & non & -- & -- \\ \hline
+\end{tabularx}
 \caption[Benchmark multicritère]{Benchmark multicritère (++ très bon, + bon, 0 moyen, -- faible).}
 \label{tab:benchmark}
 \end{table}
@@ -174,15 +164,13 @@ Nous avons aussi ajouté la charge et la vitesse comme entrées des modèles d'a
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{lcccccc}
-\toprule
-& \multicolumn{2}{c}{RMSE (min)} & \multicolumn{2}{c}{Score PHM} & \multicolumn{2}{c}{Score challenge} \\
-Méthode & sans & avec & sans & avec & sans & avec \\
-\midrule
-SVR & 20,0 & 22,2 & 0,059 & 0,108 & 0,175 & 0,237 \\
-GPR & 18,3 & 17,3 & 0,064 & 0,074 & 0,171 & 0,242 \\
-Forêt aléatoire & 23,1 & 22,5 & 0,059 & 0,056 & 0,169 & 0,169 \\
-\bottomrule
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Méthode}} & \multicolumn{2}{c|}{\textbf{RMSE (min)}} & \multicolumn{2}{c|}{\textbf{Score PHM}} & \multicolumn{2}{c|}{\textbf{Score challenge}} \\ \cline{2-7}
+& \textbf{sans} & \textbf{avec} & \textbf{sans} & \textbf{avec} & \textbf{sans} & \textbf{avec} \\ \hline
+SVR & 20,0 & 22,2 & 0,059 & 0,108 & 0,175 & 0,237 \\ \hline
+GPR & 18,3 & 17,3 & 0,064 & 0,074 & 0,171 & 0,242 \\ \hline
+Forêt aléatoire & 23,1 & 22,5 & 0,059 & 0,056 & 0,169 & 0,169 \\ \hline
 \end{tabular}
 \caption[Covariables dans les modèles d'apprentissage]{Effet des covariables charge et vitesse sur les modèles d'apprentissage (recalcul dans les mêmes conditions).}
 \label{tab:covml}

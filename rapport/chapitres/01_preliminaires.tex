@@ -1,24 +1,11 @@
-\chapter*{Dédicaces}
-\addcontentsline{toc}{chapter}{Dédicaces}
-\frontmark{Dédicaces}
+% =================== PAGES DU DÉBUT (même ordre que le modèle) ===================
+% Table des matières juste après la page de garde
+{\setstretch{1.0}\small\tableofcontents}
 
-\vspace*{0.3cm}
-\begin{center}
-\itshape
-À nos parents,\\
-pour leur amour, leur patience\\
-et leur soutien à chaque étape de nos études.\\[1.4em]
-À nos familles et à nos amis,\\
-qui ont cru en nous, même pendant les nuits de calcul.\\[1.4em]
-À nos enseignants,\\
-qui nous ont appris à poser les bonnes questions\\
-avant de chercher les réponses.
-\end{center}
-
-\vspace{1.2cm}
-{\normalfont\bfseries\fontsize{24}{28}\selectfont Remerciements\par}
+% ---------- Remerciements et dédicace (sur la même page)
+\chapter*{Remerciements}
 \addcontentsline{toc}{chapter}{Remerciements}
-\vspace{0.6cm}
+\frontmark{Remerciements}
 
 Nous remercions très sincèrement \textbf{M. Fayçal Ben Hmida}, enseignant du module « Sûreté de fonctionnement et maintenance », pour la clarté de son cours, pour ses conseils pendant les séances de suivi et pour les points précis qu'il nous a demandé de traiter : ils ont guidé toute la structure de ce rapport.
 
@@ -26,60 +13,52 @@ Nous remercions aussi l'ensemble des enseignants de l'École Nationale Supérieu
 
 Merci enfin à l'institut FEMTO-ST et aux organisateurs du challenge IEEE PHM 2012, qui ont rendu publiques les données du banc PRONOSTIA, sans lesquelles ce travail n'aurait pas été possible.
 
-{\setstretch{1.0}\small\tableofcontents}
+\vspace{1.1cm}
+{\normalfont\Huge\bfseries Dédicace\par}
+\addcontentsline{toc}{chapter}{Dédicace}
+\vspace{0.7cm}
 
-\clearpage\frontmark{Liste des figures et des tableaux}
-{\setstretch{1.0}\small
-\listoffigures
-\begingroup\let\clearpage\relax\vspace{-1.3cm}\listoftables\endgroup
-}
+Nous dédions ce modeste travail à nos familles.
 
+À nos parents, pour leur amour, leur patience et leur soutien à chaque étape de nos études.
+
+À nos amis, qui ont cru en nous, même pendant les nuits de calcul.
+
+À nos enseignants, qui nous ont appris à poser les bonnes questions avant de chercher les réponses.
+
+% ---------- Liste des abréviations (même présentation que le modèle)
 \chapter*{Liste des abréviations}
 \addcontentsline{toc}{chapter}{Liste des abréviations}
 \frontmark{Liste des abréviations}
 
-{\setstretch{1.05}\small\setlength{\parskip}{2.5pt}
-\textbf{AFT} : modèle à temps de vie accéléré (\emph{accelerated failure time}).
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+  \item \textbf{AFT} - \textit{Modèle à temps de vie accéléré (Accelerated Failure Time)}
+  \item \textbf{AIC} - \textit{Critère d'information d'Akaike (Akaike Information Criterion)}
+  \item \textbf{B10, B50} - \textit{Âge auquel 10 \% (resp. 50 \%) des roulements ont défailli}
+  \item \textbf{CBM} - \textit{Maintenance conditionnelle (Condition-Based Maintenance)}
+  \item \textbf{CNN 1D} - \textit{Réseau de neurones à convolution sur une dimension (Convolutional Neural Network)}
+  \item \textbf{FPT} - \textit{Instant du premier défaut détecté (First Predicting Time)}
+  \item \textbf{GPR} - \textit{Régression par processus gaussien (Gaussian Process Regression)}
+  \item \textbf{HI} - \textit{Indicateur de santé (Health Indicator)}
+  \item \textbf{IC} - \textit{Intervalle de confiance}
+  \item \textbf{KPI} - \textit{Indicateur clé de performance (Key Performance Indicator)}
+  \item \textbf{L10} - \textit{Durée de vie nominale des catalogues, atteinte par 90 \% des roulements}
+  \item \textbf{LSTM} - \textit{Réseau récurrent à mémoire longue (Long Short-Term Memory)}
+  \item \textbf{MAE} - \textit{Erreur absolue moyenne (Mean Absolute Error)}
+  \item \textbf{MRL} - \textit{Durée de vie résiduelle moyenne (Mean Residual Life)}
+  \item \textbf{MTTF} - \textit{Durée moyenne de fonctionnement avant défaillance (Mean Time To Failure)}
+  \item \textbf{MV} - \textit{Maximum de vraisemblance}
+  \item \textbf{PHM} - \textit{Surveillance de la santé et pronostic (Prognostics and Health Management)}
+  \item \textbf{RF} - \textit{Forêt aléatoire (Random Forest)}
+  \item \textbf{RMSE} - \textit{Racine de l'erreur quadratique moyenne (Root Mean Square Error)}
+  \item \textbf{RUL} - \textit{Durée de vie résiduelle (Remaining Useful Life)}
+  \item \textbf{SVR} - \textit{Régression à vecteurs de support (Support Vector Regression)}
+  \item \textbf{XAI} - \textit{Intelligence artificielle explicable (Explainable Artificial Intelligence)}
+\end{itemize}
 
-\textbf{AIC} : critère d'information d'Akaike (plus petit = meilleur compromis entre précision et simplicité).
-
-\textbf{B10, B50} : âge auquel 10 \% (resp. 50 \%) des roulements ont défailli.
-
-\textbf{CBM} : maintenance conditionnelle (\emph{condition-based maintenance}).
-
-\textbf{CNN 1D} : réseau de neurones à convolution sur une dimension (le temps).
-
-\textbf{FPT} : instant du premier défaut détecté (\emph{first predicting time}).
-
-\textbf{GPR} : régression par processus gaussien.
-
-\textbf{HI} : indicateur de santé (\emph{health indicator}).
-
-\textbf{IC} : intervalle de confiance.
-
-\textbf{KPI} : indicateur clé de performance (\emph{key performance indicator}).
-
-\textbf{L10} : durée de vie nominale des catalogues (atteinte par 90 \% des roulements).
-
-\textbf{LSTM} : réseau de neurones récurrent à mémoire longue (\emph{long short-term memory}).
-
-\textbf{MAE} : erreur absolue moyenne.
-
-\textbf{MRL} : durée de vie résiduelle moyenne (\emph{mean residual life}).
-
-\textbf{MTTF} : durée moyenne de fonctionnement avant défaillance (\emph{mean time to failure}).
-
-\textbf{MV} : maximum de vraisemblance.
-
-\textbf{PHM} : surveillance de la santé et pronostic (\emph{prognostics and health management}).
-
-\textbf{RF} : forêt aléatoire (\emph{random forest}).
-
-\textbf{RMSE} : racine de l'erreur quadratique moyenne.
-
-\textbf{RUL} : durée de vie résiduelle (\emph{remaining useful life}).
-
-\textbf{SVR} : régression à vecteurs de support (\emph{support vector regression}).
-
-\textbf{XAI} : intelligence artificielle explicable (\emph{explainable AI}).
+% ---------- Listes des figures et des tableaux (sur la même page)
+\clearpage\frontmark{Liste des figures et des tableaux}
+{\setstretch{0.97}\small
+\listoffigures
+\begingroup\let\clearpage\relax\vspace{-1.5cm}\listoftables\endgroup
 }

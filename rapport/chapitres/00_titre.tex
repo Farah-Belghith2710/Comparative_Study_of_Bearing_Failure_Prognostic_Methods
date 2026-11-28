@@ -1,61 +1,72 @@
-% =================== PAGE DE GARDE ===================
-% Pour ajouter les membres de l'équipe : modifier la ligne « \newcommand{\equipe}{...} » ci-dessous.
-\newcommand{\equipe}{Farah Belghith}
+% =================== PAGE DE GARDE (modèle officiel ENSIT) ===================
+% À modifier ici : les noms de l'équipe, la date de dépôt et l'encadrant.
+% Un nom par ligne, séparés par \\ (dans l'ordre voulu)
+\newcommand{\equipe}{Rami Kammoun \\[2pt] Farah Belghith \\[2pt] Selim Najjar}
+\newcommand{\datedepot}{10-11-2026}
+\newcommand{\codedoc}{GPE-RP-01-00}
 \begin{titlepage}
-\newgeometry{top=1.4cm,bottom=1.6cm,left=2.4cm,right=2.4cm}
-\setstretch{1.05}
-\centering
+\newgeometry{top=1.7cm,bottom=1.5cm,left=2.5cm,right=2.5cm}
+\setstretch{1.0}
 \noindent
-\begin{minipage}[c]{0.3\linewidth}\raggedright
-  \includegraphics[height=2.1cm,keepaspectratio]{figures/logo_univ_tunis.png}
+\begin{minipage}[c]{0.16\linewidth}
+  \includegraphics[width=\linewidth]{figures/logo_univ_tunis.png}
 \end{minipage}%
-\begin{minipage}[c]{0.4\linewidth}\centering
-  \includegraphics[height=2.2cm,keepaspectratio]{figures/logo_emblem.png}
+\begin{minipage}[c]{0.66\linewidth}\centering\small\bfseries
+  République Tunisienne\\
+  Ministère de l'Enseignement Supérieur\\ et de la Recherche Scientifique\\
+  Université de Tunis\\
+  École Nationale Supérieure d'Ingénieurs de Tunis
 \end{minipage}%
-\begin{minipage}[c]{0.3\linewidth}\raggedleft
-  \includegraphics[height=1.5cm,keepaspectratio]{figures/logo_ensit.png}
+\begin{minipage}[c]{0.18\linewidth}\raggedleft
+  \includegraphics[width=\linewidth]{figures/logo_ensit.png}
 \end{minipage}
 
-\vspace{0.5cm}
-\rule{\linewidth}{1pt}\par
-\vspace{0.35cm}
-{\large\bfseries UNIVERSITÉ DE TUNIS\par}
-\vspace{2pt}
-{\large\bfseries ÉCOLE NATIONALE SUPÉRIEURE D'INGÉNIEURS DE TUNIS\par}
-\vspace{2pt}
-{\bfseries DÉPARTEMENT DE GÉNIE MATHÉMATIQUE\par}
-\vspace{0.3cm}
-\rule{\linewidth}{1pt}\par
-
-\vfill
-{\LARGE\bfseries Projet de Sûreté de Fonctionnement et Maintenance\par}
-\vspace{0.35em}
-{\normalsize\bfseries Troisième année — Génie Mathématiques Appliquées et Modélisation (GMAM 3)\par}
-
 \vspace{0.7cm}
-{\normalsize Réalisé par :\par}
-\vspace{0.4em}
-{\LARGE\bfseries \equipe\par}
+\noindent{\small\bfseries Code : \codedoc}\hfill{\small\bfseries Date : \datedepot}
 
 \vfill
-{\color{terre}\rule{0.85\linewidth}{0.8pt}}\par
-\vspace{0.7em}
-{\fontsize{24}{30}\selectfont\bfseries Étude comparative de pronostic\\ de défaillance de roulements\par}
-\vspace{0.5em}
-{\large\bfseries Fiabilité, premier défaut, durée de vie résiduelle\\ et décision de maintenance (FEMTO-ST / PRONOSTIA)\par}
-\vspace{0.7em}
-{\color{terre}\rule{0.85\linewidth}{0.8pt}}\par
+\begin{center}
+{\Large\bfseries Département de Génie Mathématique\par}
+\vspace{8pt}
+{\large Projet de Sûreté de Fonctionnement et Maintenance\par}
+\vspace{6pt}
+{\normalsize Génie Mathématiques Appliquées et Modélisation (GMAM 3)\par}
 
 \vfill
-\includegraphics[height=3.9cm,keepaspectratio]{figures/illustration_couverture.pdf}\par
+{\large\itshape Réalisé par\par}
+\vspace{10pt}
+{\large\bfseries \equipe\par}
 
 \vfill
-{\normalsize Rapport de projet\par}
-\vspace{0.5em}
-{\normalsize\textbf{Encadré par :} M. Fayçal Ben Hmida\par}
+\rule{0.9\linewidth}{0.6pt}\par
+\vspace{0.55cm}
+{\LARGE\bfseries Étude comparative de pronostic\\ de défaillance de roulements\par}
+\vspace{0.3cm}
+{\large Fiabilité, durée de vie résiduelle et décision de maintenance\\ sur les données FEMTO-ST / PRONOSTIA\par}
+\vspace{0.5cm}
+\rule{0.9\linewidth}{0.6pt}\par
 
 \vfill
-{\normalsize\textbf{Année universitaire :} 2026–2027\par}
+\includegraphics[height=3.4cm,keepaspectratio]{figures/illustration_couverture.pdf}\par
 
+\vfill
+{\Large\bfseries Encadrement\par}
+\vspace{12pt}
+\begin{tabular}{@{}l@{\hspace{2.2cm}}l@{}}
+M. Fayçal Ben Hmida & Encadrant
+\end{tabular}
+
+\vfill
+{\normalsize\bfseries Année universitaire : 2026/2027\par}
+\end{center}
+
+\vfill
+\noindent\rule{\linewidth}{0.4pt}\par
+\vspace{2pt}
+{\footnotesize\noindent
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}r@{}}
+5, Avenue Taha Hussein -- Tunis & \href{http://www.ensit.tn}{www.ensit.tn} & Tél. : (+216) 71 49 68 80 / 71 49 402\\
+B.P. 56, Bab Menara 1008 & & Fax : (+216) 71 39 11 66
+\end{tabular*}\par}
 \restoregeometry
 \end{titlepage}
