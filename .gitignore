@@ -12,3 +12,5 @@ articles/
 /index.html
 /rapport_projet_FM.pdf
 /Rapport_Overleaf.zip
+# copies de travail locales de Claude Code
+.claude/
