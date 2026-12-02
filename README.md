@@ -333,4 +333,3 @@ Le dashboard est en thème clair (fond blanc, un seul bleu d'accent) : chaque pa
 - Y. Lei, N. Li, L. Guo, N. Li, T. Yan, J. Lin, *Machinery health prognostics: A systematic review from data acquisition to RUL prediction*, Mechanical Systems and Signal Processing, vol. 104, 2018
 - E. L. Kaplan, P. Meier, *Nonparametric estimation from incomplete observations*, Journal of the American Statistical Association, vol. 53, 1958
 - ISO 281:2007, *Roulements — Charges dynamiques de base et durée nominale*
-- F. Ben Hmida, support du cours *Fiabilité et maintenance* et *Guide de formation sur Statistics and ML et PdM Toolboxes*, ENSIT
