@@ -14,7 +14,9 @@
   \usepackage[bidi=default,english,french]{babel}
   \frenchsetup{StandardLists=true,SmallCapsFigTabCaptions=false}
   \babelprovide[import]{arabic}
-  \babelfont[arabic]{rm}[Path=polices/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,Scale=1.12]{Amiri}
+  % Amiri n'a pas d'italique : on réutilise les fichiers droit et gras (sinon certaines versions de fontspec s'arrêtent)
+  \babelfont[arabic]{rm}[Path=polices/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,
+    ItalicFont=*-Regular,BoldItalicFont=*-Bold,SlantedFont=*-Regular,BoldSlantedFont=*-Bold,Scale=1.12]{Amiri}
   \newcommand{\resumearabe}{\begin{otherlanguage}{arabic}%
     \blocresume{ملخص البحث}{\input{chapitres/resume_arabe}}\end{otherlanguage}}
 \else

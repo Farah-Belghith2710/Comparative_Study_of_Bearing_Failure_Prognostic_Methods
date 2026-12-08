@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
-from src import config  # noqa: E402
+from src import config, maintenance  # noqa: E402
 
 # ---------------------------------------------------------------- style commun
 ENCRE, ENCRE_2, DISCRET = "#0b0b0b", "#52514e", "#898781"
@@ -604,6 +604,113 @@ def fig_seuil_decision():
     enregistrer(fig, "fig23_seuil_decision.png")
 
 
+# ---------------------------------------------------------------- étape 5 : maintenance d'un parc simulé
+FICHIER_MAINTENANCE = R / "maintenance_kpi.json"
+MAINT = json.load(open(FICHIER_MAINTENANCE, encoding="utf-8")) if FICHIER_MAINTENANCE.exists() else None
+COURT = {"Corrective": "Corrective", "Préventive systématique": "Systématique",
+         "Préventive conditionnelle": "Conditionnelle", "Préventive prévisionnelle": "Prévisionnelle"}
+COULEURS_STRATEGIES = {"Corrective": DISCRET, "Préventive systématique": "#eda100",
+                       "Préventive conditionnelle": "#1baf7a", "Préventive prévisionnelle": "#2a78d6"}
+
+
+def barres_strategies(ax, cle, titre, format_texte, avec_noms):
+    """Une barre horizontale par stratégie, dans l'ordre du cours (corrective en haut)."""
+    noms = list(MAINT["strategies"])
+    valeurs = [MAINT["strategies"][n][cle] for n in noms]
+    y = np.arange(len(noms))
+    barres = ax.barh(y, valeurs, height=0.6, color=[COULEURS_STRATEGIES[n] for n in noms])
+    ax.bar_label(barres, labels=[format_texte.format(v) for v in valeurs], padding=3, fontsize=7.5)
+    if avec_noms:
+        ax.set_yticks(y, [COURT[n] for n in noms])
+    else:
+        ax.set_yticks(y, [""] * len(noms))
+    ax.invert_yaxis()
+    ax.set_xlim(0, max(valeurs) * 1.35)
+    ax.set_title(titre, fontsize=9)
+    ax.grid(axis="y", visible=False)
+
+
+def fig_maintenance_parc():
+    """Les 4 types de maintenance sur le parc simulé, et le coût de la conditionnelle selon l'inspection."""
+    p = MAINT["parametres"]
+    fig, axes = plt.subplots(1, 4, figsize=(12, 3.0), gridspec_kw={"width_ratios": [1, 1, 1, 1.3]})
+    barres_strategies(axes[0], "cout_u_par_machine_an", "Coût (u par machine et par an)", "{:.2f}", True)
+    barres_strategies(axes[1], "pannes", f"Pannes en {p['annees']} ans ({p['n_machines']} machines)", "{:.0f}", False)
+    barres_strategies(axes[2], "arret_h_par_machine_an", "Arrêt (h par machine et par an)", "{:.1f}", False)
+    ax = axes[3]
+    courbe = pd.DataFrame(MAINT["inspection_conditionnelle"])
+    ax.plot(courbe["intervalle_j"], courbe["cout_u_par_machine_an"], "o-", color=COULEURS_STRATEGIES[
+        "Préventive conditionnelle"], ms=4)
+    choisi = courbe[courbe["intervalle_j"] == p["intervalle_inspection_j"]]
+    ax.plot(choisi["intervalle_j"], choisi["cout_u_par_machine_an"], "o", ms=10, mfc="none", mec=ENCRE, mew=1.2)
+    ax.set_xscale("log")
+    ax.set_xticks(courbe["intervalle_j"], [str(j) for j in courbe["intervalle_j"]])
+    ax.minorticks_off()
+    ax.set_xlabel("jours entre deux inspections (échelle log)")
+    ax.set_ylabel("u par machine et par an")
+    ax.set_title("Conditionnelle : coût selon l'inspection", fontsize=9)
+    fig.tight_layout()
+    enregistrer(fig, "fig24_maintenance_parc.png")
+
+
+def fig_fmds():
+    """Indices FMDS sur le journal de la corrective : papier de Weibull, maintenabilité M(t), disponibilité."""
+    p = maintenance.parametres_par_defaut()
+    corrective = maintenance.simuler(p)["Corrective"]      # même graine que results/maintenance_kpi.json
+    f = MAINT["fmds"]["Corrective"]["fiabilite"]
+    m = MAINT["fmds"]["Corrective"]["maintenabilite"]
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.2), gridspec_kw={"width_ratios": [1, 1, 1.1]})
+
+    ax = axes[0]
+    ages_j = np.array(corrective["ages_h"]) / 24
+    points = maintenance.papier_weibull(ages_j, corrective["evenements"], f["beta"], f["eta_j"])
+    x = np.array(points["droite_x"])
+    ax.plot(points["x"], points["y"], "o", color=CATEGORIES[0], ms=3, label="Kaplan-Meier (pannes du journal)")
+    ax.plot(x, f["beta"] * (x - np.log(f["eta_j"])), color=ENCRE, lw=1.3,
+            label=f"Weibull estimée : β = {f['beta']:.2f}, η = {f['eta_j']:.0f} j")
+    ax.plot(x, f["beta_vrai"] * (x - np.log(f["eta_vrai_j"])), color=DISCRET, ls="--", lw=1.1,
+            label=f"loi de départ : β = {f['beta_vrai']:.2f}, η = {f['eta_vrai_j']:.0f} j")
+    ax.set_xlabel("ln t   (t = âge du roulement en jours)")
+    ax.set_ylabel("ln(−ln R(t))")
+    ax.set_title("Fiabilité : papier de Weibull", fontsize=9)
+    ax.legend(loc="upper left", fontsize=7)
+
+    ax = axes[1]
+    ttr = np.sort([ligne["ttr_h"] for ligne in corrective["journal"] if ligne["type"] == "Corrective"])
+    grille = np.linspace(0.1, ttr.max() * 1.1, 200)
+    ax.step(ttr, np.arange(1, len(ttr) + 1) / len(ttr), where="post", color=CATEGORIES[0], lw=1.4,
+            label=f"observé ({len(ttr)} réparations)")  # courbe en escalier
+    ax.plot(grille, maintenance.maintenabilite(grille, m["mu"], m["sigma"]), color=ENCRE, lw=1.3,
+            label=f"log-normale : MTTR = {m['mttr_h']:.1f} h")
+    ax.axvline(m["t90_h"], color=ENCRE_2, ls=":", lw=1)
+    ax.annotate(f"t90 = {m['t90_h']:.1f} h", (m["t90_h"], 0.3), xytext=(4, 0), textcoords="offset points",
+                fontsize=7.5)
+    ax.set_xlabel("durée de réparation t (h)")
+    ax.set_ylabel("M(t)")
+    ax.set_title("Maintenabilité : M(t) des réparations", fontsize=9)
+    ax.legend(loc="lower right", fontsize=7)
+
+    ax = axes[2]
+    noms = list(MAINT["strategies"])
+    valeurs = [100 * MAINT["strategies"][n]["disponibilite"] for n in noms]
+    y = np.arange(len(noms))
+    ax.scatter(valeurs, y, s=40, color=[COULEURS_STRATEGIES[n] for n in noms], zorder=3)
+    for valeur, k in zip(valeurs, y):
+        ax.annotate(f"{valeur:.2f} %", (valeur, k), xytext=(6, -3), textcoords="offset points", fontsize=7.5)
+    formule = 100 * MAINT["disponibilite"]["disponibilite"]
+    ax.axvline(formule, color=ENCRE, ls="--", lw=1)
+    ax.text(formule - 0.004, 1.5, f"formule A = MUT / (MUT + MDT) = {formule:.2f} %", rotation=90, ha="right",
+            va="center", fontsize=7, color=ENCRE)
+    ax.set_yticks(y, [COURT[n] for n in noms])
+    ax.invert_yaxis()
+    ax.set_xlim(formule - 0.08, 100)
+    ax.set_xlabel("disponibilité simulée (%)")
+    ax.set_title("Disponibilité : simulation et formule", fontsize=9)
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    enregistrer(fig, "fig25_fmds.png")
+
+
 if __name__ == "__main__":
     print("Figures du rapport :")
     fig_signaux_bruts()
@@ -630,3 +737,6 @@ if __name__ == "__main__":
         fig_xai()
         fig_economie()
         fig_seuil_decision()
+    if MAINT is not None:                    # figures de l'étape 5 (parc simulé)
+        fig_maintenance_parc()
+        fig_fmds()

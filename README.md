@@ -2,7 +2,7 @@
 
 **Équipe :** Farah Belghith, Rami Kammoun, Selim Najjar
 **Données :** FEMTO-ST / PRONOSTIA, challenge IEEE PHM 2012 (17 roulements, 3 conditions opératoires)
-**Livrables :** pipeline Python en 4 sprints, 23 figures, dashboard interactif en 8 pages (Streamlit), données synthétiques de maintenance (parc simulé, 4 types de maintenance, indices FMDS)
+**Livrables :** pipeline Python en 4 sprints, 25 figures, dashboard interactif en 8 pages (Streamlit), données synthétiques de maintenance (parc simulé, 4 types de maintenance, indices FMDS)
 
 **Question étudiée :** à partir des vibrations d'un roulement, peut-on prédire sa durée de vie résiduelle (RUL, *Remaining Useful Life*) ? Et quelle famille de modèles marche le mieux : fiabilité de la population, modèle stochastique, machine learning classique ou deep learning ?
 
@@ -29,7 +29,7 @@ pip install -r requirements.txt        # scipy, scikit-learn, PyWavelets, lifeli
 python 2_lancer_pipeline.py            # sprints 2 à 4 -> results/   (7 à 10 min, surtout le LSTM et le CNN 1D)
 python 2_lancer_pipeline.py --rapide   # 1 à 3 min : sans recherche d'hyperparamètres pour le deep learning
 python 4_analyses_complementaires.py   # vraisemblance, covariables, données simulées, XAI, économie (~5 min)
-python 3_figures_rapport.py            # -> figures/ (23 figures PNG, 300 dpi, ~15 s)
+python 3_figures_rapport.py            # -> figures/ (25 figures PNG, 300 dpi, ~15 s)
 python 5_maintenance_synthetique.py    # parc simulé : 4 types de maintenance, FMDS -> results/maintenance_*  (quelques secondes)
 ```
 
@@ -84,7 +84,7 @@ src/
 4_analyses_complementaires.py étape 4 : vraisemblance, covariables, données simulées, sensibilité, XAI, tests, économie
 5_maintenance_synthetique.py étape 5 : parc simulé -> results/maintenance_journal.csv et maintenance_kpi.json
 results/                     JSON et CSV lus par le dashboard et par le script des figures (complements.json : étape 4)
-figures/                     les 23 figures du rapport
+figures/                     les 25 figures du rapport
 dashboard/                   app.py (navigation), commun.py (chargement, couleurs, style), pages/ (8 pages),
                              exporter_html.py (version hors ligne)
 dashboard_hors_ligne/        index.html : tout le dashboard dans un seul fichier, sans Python
@@ -322,6 +322,8 @@ Le dashboard est en thème clair (fond blanc, un seul bleu d'accent) : chaque pa
 | fig21_xai | importance de chaque entrée par permutation (SVR, GPR, forêt) | 4 |
 | fig22_economie | âge optimal T* et coût par heure de chaque stratégie | 4 |
 | fig23_seuil_decision | effet du seuil de décision sur le coût | 4 |
+| fig24_maintenance_parc | parc simulé : coût, pannes et arrêts des 4 types de maintenance, coût selon l'inspection | complément |
+| fig25_fmds | parc simulé : papier de Weibull, maintenabilité M(t), disponibilité | complément |
 
 ## Références
 

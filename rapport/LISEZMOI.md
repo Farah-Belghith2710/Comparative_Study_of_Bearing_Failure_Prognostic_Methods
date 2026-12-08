@@ -1,6 +1,6 @@
 # Rapport LaTeX — Pronostic de défaillance de roulements
 
-Rapport final du projet (30 pages, en français), mis en page comme le modèle de rapport de l'ENSIT
+Rapport final du projet (34 pages, en français), mis en page comme le modèle de rapport de l'ENSIT
 (page de garde officielle, police Latin Modern, « Chapitre n », filets en haut et en bas de page).
 Le PDF compilé est `Rapport_Pronostic_Roulements.pdf`.
 
@@ -9,7 +9,7 @@ Le PDF compilé est `Rapport_Pronostic_Roulements.pdf`.
 1. Overleaf > **Nouveau projet** > **Importer un projet** > choisir `Rapport_Overleaf.zip`.
 2. **Menu** > **Compilateur** : choisir **XeLaTeX** (le fichier `.latexmkrc` le demande déjà).
    pdfLaTeX marche aussi : le résumé arabe est alors inséré comme image (`figures/resume_arabe.pdf`).
-3. Cliquer sur **Recompiler** : on obtient le même PDF de 30 pages.
+3. Cliquer sur **Recompiler** : on obtient le même PDF de 34 pages.
 
 ## Ce qu'on modifie le plus souvent
 

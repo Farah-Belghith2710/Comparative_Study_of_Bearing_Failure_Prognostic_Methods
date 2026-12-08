@@ -10,6 +10,8 @@ La \textbf{surveillance vibratoire} détecte le premier défaut en médiane 7,8 
 
 Sur le plan \textbf{économique}, rejouer la vie des roulements de test montre qu'une maintenance prédictive fondée sur le Wiener réduit le coût par heure de 47 \% par rapport au correctif, et fait mieux que le remplacement préventif à l'âge optimal. La limite principale est physique : quand le défaut apparaît moins de 2 min avant la casse, aucune méthode ne laisse le temps d'intervenir.
 
+Comme PRONOSTIA ne contient ni temps de réparation ni historique de maintenance, nous avons aussi simulé un \textbf{parc de 30 machines pendant 5 ans}, avec les lois estimées sur les essais et des hypothèses de maintenance. Sur ce parc, la maintenance conditionnelle divise le coût annuel par deux par rapport à la corrective (2,04 contre 4,23 u par machine) et porte la disponibilité à 99,94 \%. Les méthodes FMDS du cours, appliquées au journal de maintenance (Weibull avec censure, loi log-normale des temps de réparation, $A = \text{MUT}/(\text{MUT} + \text{MDT})$), retrouvent les lois de départ.
+
 Les tests sur données simulées ont aussi montré d'où vient la principale faiblesse : le seuil de défaillance, appris sur trop peu de roulements, rend les intervalles d'incertitude trop étroits. Les prochaines étapes sont donc claires : plus d'essais, un seuil appris par condition, des intervalles calibrés, et d'autres variables comme la température.
 
 Au-delà des chiffres, ce travail nous a appris qu'un bon pronostic ne vaut que par la décision qu'il permet, et qu'il faut toujours tester une méthode là où l'on connaît la réponse avant de lui faire confiance.

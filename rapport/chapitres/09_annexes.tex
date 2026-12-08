@@ -28,13 +28,14 @@ Graine aléatoire & 42 (tous les résultats se refont à l'identique) \\ \hline
 
 \section*{Annexe B -- Code et tests}
 
-\textbf{Organisation du code.} Le projet (Python, scikit-learn, lifelines, Keras) tient en quatre scripts, à lancer dans l'ordre :
+\textbf{Organisation du code.} Le projet (Python, scikit-learn, lifelines, Keras) tient en cinq scripts, à lancer dans l'ordre :
 \begin{itemize}[nosep,leftmargin=1.6em]
   \item \texttt{1\_extraire\_features.py} : des signaux bruts aux features ;
   \item \texttt{2\_lancer\_pipeline.py} : sprints 2 à 4 (santé, modèles, évaluation) ;
   \item \texttt{3\_figures\_rapport.py} : les figures du rapport ;
-  \item \texttt{4\_analyses\_complementaires.py} : vraisemblance, covariables, XAI, économie.
+  \item \texttt{4\_analyses\_complementaires.py} : vraisemblance, covariables, XAI, économie ;
+  \item \texttt{5\_maintenance\_synthetique.py} : parc simulé et indices FMDS.
 \end{itemize}
-Le dossier \texttt{src/} contient un module par étape, \texttt{dashboard/} le tableau de bord (\texttt{streamlit run dashboard/app.py}) et \texttt{tests/} les 29 tests automatiques (\texttt{python -m pytest}).
+Le dossier \texttt{src/} contient un module par étape, \texttt{dashboard/} le tableau de bord (\texttt{streamlit run dashboard/app.py}) et \texttt{tests/} les 37 tests automatiques (\texttt{python -m pytest}).
 
 \textbf{Reproductibilité.} Chaque exécution enregistre la date, la durée et les versions des bibliothèques (\texttt{results/run\_info.json}) ; seuls les réseaux de neurones varient un peu d'un PC à l'autre.

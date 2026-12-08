@@ -44,6 +44,7 @@ La figure~\ref{fig:pipeline} résume la démarche, et le tableau~\ref{tab:sprint
 2 · Santé & 36 features, normalisation multi-conditions, détection du premier défaut, sélection des features, indicateur de santé \\ \hline
 3 · Modèles & B10 conditionnel, Wiener bayésien, SVR, GPR, forêt aléatoire, LSTM, CNN 1D, recherche des hyperparamètres \\ \hline
 4 · Évaluation & RMSE, MAE, score PHM, bootstrap, tests statistiques, données simulées, XAI, covariables, économie \\ \hline
+Complément · Parc & parc simulé (données synthétiques) : quatre types de maintenance, journal GMAO, indices FMDS \\ \hline
 \end{tabularx}
 \caption[Travail réalisé dans chaque sprint]{Ce que chaque sprint a produit.}
 \label{tab:sprints}
@@ -148,7 +149,7 @@ Prévoir 5 \% trop tard coûte autant que prévoir 20 \% trop tôt : une panne s
 \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4.6cm}|Y|}
 \hline
 \textbf{Type de test} & \textbf{Question posée} \\ \hline
-Tests unitaires (29 tests pytest) & chaque fonction donne-t-elle la réponse connue à la main ? \\ \hline
+Tests unitaires (37 tests pytest) & chaque fonction donne-t-elle la réponse connue à la main ? \\ \hline
 Données simulées & la méthode retrouve-t-elle la vérité quand on la connaît ? \\ \hline
 Validation croisée « un roulement de côté » & les réglages sont-ils choisis sans regarder le test ? \\ \hline
 Test indépendant (11 roulements) & le modèle marche-t-il sur des roulements jamais vus ? \\ \hline

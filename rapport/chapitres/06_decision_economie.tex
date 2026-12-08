@@ -1,7 +1,7 @@
 \chapter{Décision de maintenance, économie et perspectives}
 
 \chapintro
-Une bonne prédiction ne sert que si elle aide à décider. Ce chapitre transforme les prédictions en stratégies de maintenance, compare leur coût, résume les indicateurs clés du projet et propose des pistes d'amélioration.
+Une bonne prédiction ne sert que si elle aide à décider. Ce chapitre transforme les prédictions en stratégies de maintenance et compare leur coût, puis applique les quatre types de maintenance à un parc simulé pour calculer les indices FMDS. Il résume enfin les indicateurs clés du projet et propose des pistes d'amélioration.
 
 \section{Hypothèses de l'analyse économique}
 
@@ -78,6 +78,104 @@ Trois enseignements :
 \end{itemize}
 Le seuil $s$ se règle comme un hyperparamètre : trop petit, on intervient trop tard ; trop grand, on remplace dès l'alarme.
 
+\section{Maintenance d'un parc simulé : données synthétiques et indices FMDS}
+
+\subsection{Pourquoi des données synthétiques ?}
+
+PRONOSTIA ne contient que des essais de vie : aucun temps de réparation et aucun historique de maintenance. On ne peut donc y calculer ni la maintenabilité, ni la disponibilité, ni comparer les quatre types de maintenance du cours sur une longue période. Nous avons donc simulé un \textbf{parc de 30 machines identiques}, chacune avec un roulement critique, qui tournent 24 h/24 du 01/01/2021 au 31/12/2025. Les roulements suivent les lois estimées sur PRONOSTIA, et la maintenance suit des hypothèses explicites (tableau~\ref{tab:hyp-parc}). Chaque type de maintenance est appliqué aux \textbf{mêmes roulements} (tous les tirages au hasard d'une machine sont faits une seule fois), et chaque intervention est écrite dans un journal, comme dans une GMAO.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{|l|Y|l|}
+\hline
+\textbf{Paramètre} & \textbf{Valeur} & \textbf{Origine} \\ \hline
+Échelle de temps & 1 min d'essai = 1 jour de service (même $\beta$, $\eta \times 24$) & hypothèse \\ \hline
+Durée de vie & Weibull, $\beta = 1{,}85$, $\eta = 422$ jours & PRONOSTIA \\ \hline
+Phase de dégradation (P-F) & premier passage du Wiener (loi inverse gaussienne), médiane $\approx 11$ jours & PRONOSTIA \\ \hline
+Après une panne & 12 h d'attente, puis réparation log-normale (médiane 8 h, $\sigma_{\ln} = 0{,}5$) & hypothèse \\ \hline
+Remplacement planifié & log-normale, médiane 2 h ($\sigma_{\ln} = 0{,}3$) & hypothèse \\ \hline
+Alarme → remplacement & 48 h de délai logistique (la machine tourne) & hypothèse \\ \hline
+Inspection vibratoire & tous les 7 jours, à dates fixes & hypothèse \\ \hline
+Coûts & $C_p = 1$ u, $C_c = 5$ u, une inspection 0,01 u & hypothèse \\ \hline
+Âge systématique $T^*$ & 224 jours ($T^*$ ci-dessus $\times 24$) & calculé \\ \hline
+Pronostic & RUL estimée = vraie RUL $\times\, e^{0{,}2\,z}$, $z \sim \mathcal{N}(0,1)$, marge 30 \% & hypothèse \\ \hline
+\end{tabularx}
+\caption[Hypothèses du parc simulé]{Hypothèses du parc simulé (graine aléatoire 42).}
+\label{tab:hyp-parc}
+\end{table}
+
+Les quatre types de maintenance de la norme NF EN 13306 (tableau~\ref{tab:strategies}) sont appliqués à chaque roulement :
+\begin{itemize}
+  \item \textbf{corrective} : on attend la panne ;
+  \item \textbf{préventive systématique} : remplacement à l'âge $T^* = 224$ jours, sauf si la panne arrive avant ;
+  \item \textbf{préventive conditionnelle} : le défaut est vu à la première inspection après son apparition (règle des 3 $\sigma$), puis le roulement est remplacé 48 h plus tard, sauf si la panne arrive avant ;
+  \item \textbf{préventive prévisionnelle} : même surveillance, mais à l'alarme le pronostic donne la RUL, et on remplace après $\max(48 \text{ h} ;\ 0{,}7 \times \text{RUL estimée})$, sauf si la panne arrive avant.
+\end{itemize}
+
+\subsection{Comparaison des quatre types de maintenance}
+
+Le tableau~\ref{tab:parc} et la figure~\ref{fig:parc} donnent les indicateurs calculés sur le journal de chaque stratégie (642 interventions en tout).
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{|l|C|C|C|C|}
+\hline
+\textbf{Indicateur (5 ans)} & \textbf{Corrective} & \textbf{Systématique} & \textbf{Conditionnelle} & \textbf{Prévisionnelle} \\ \hline
+Pannes & 127 & 55 & \textbf{23} & 29 \\ \hline
+Remplacements préventifs & 0 & 194 & 113 & 101 \\ \hline
+Roulements consommés & 127 & 249 & 136 & \textbf{130} \\ \hline
+Inspections & 0 & 0 & 7 795 & 7 792 \\ \hline
+MTBF (jours) & 430 & 995 & \textbf{2 380} & 1 888 \\ \hline
+MTTR (h) & 9,9 & 3,9 & \textbf{3,6} & 4,0 \\ \hline
+MDT après panne (h) & 21,9 & 22,4 & 22,3 & 22,2 \\ \hline
+Disponibilité & 99,79 \% & 99,88 \% & \textbf{99,94 \%} & 99,93 \% \\ \hline
+Arrêt (h/machine/an) & 18,6 & 11,0 & \textbf{5,1} & 5,8 \\ \hline
+Coût (u/machine/an) & 4,23 & 3,13 & \textbf{2,04} & 2,16 \\ \hline
+Vie perdue (j/remplacement) & 0 & 233,2 & 49,9 & \textbf{17,7} \\ \hline
+\end{tabularx}
+\caption[Les quatre types de maintenance sur le parc simulé]{Les quatre types de maintenance sur le parc simulé. MTBF = temps de marche / nombre de pannes ; MTTR = durée moyenne d'une intervention ; vie perdue : vie restante gaspillée, connue grâce à la simulation.}
+\label{tab:parc}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig24_maintenance_parc.png}
+\caption[Comparaison des types de maintenance sur le parc simulé]{Coût, pannes et heures d'arrêt des quatre types de maintenance ; à droite, coût de la conditionnelle selon l'intervalle entre deux inspections (cercle : 7 jours).}
+\label{fig:parc}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Surveiller divise le coût par deux} : la conditionnelle coûte 2,04 u par machine et par an contre 4,23 u en corrective ($-52$ \%), avec 23 pannes au lieu de 127 et 5,1 h d'arrêt par an au lieu de 18,6. On retrouve sur le parc la conclusion obtenue sur les 11 roulements de test.
+  \item \textbf{La systématique} fait passer les pannes de 127 à 55, mais consomme deux fois plus de roulements (249) et jette en moyenne 233 jours de vie par remplacement.
+  \item \textbf{La prévisionnelle} attend toujours au moins autant que la conditionnelle : elle a donc au moins autant de pannes (29 contre 23), mais gaspille beaucoup moins de vie (17,7 jours contre 49,9). Avec une marge de 30 \% et une erreur $\sigma_e = 0{,}2$, les pannes en plus coûtent plus cher que les roulements économisés ; elle devient gagnante avec une marge plus grande ou un pronostic plus précis (curseurs du tableau de bord).
+  \item \textbf{L'intervalle d'inspection se règle} : une mesure par jour coûte 4,56 u par machine et par an (54 780 inspections), une par mois 2,65 u (61 pannes, car la phase de dégradation ne dure que quelques jours) ; le minimum est autour d'une mesure par semaine.
+\end{itemize}
+
+\subsection{Indices FMDS calculés sur le journal}
+
+Nous appliquons ensuite les méthodes du cours au journal de la stratégie corrective, comme on le ferait avec l'historique d'une GMAO (figure~\ref{fig:fmds}).
+
+\textbf{Fiabilité.} La loi de Weibull est réestimée par maximum de vraisemblance avec censure (127 pannes, 30 roulements encore en marche à la fin) : $\hat\beta = 1{,}89$ et $\hat\eta = 452$ jours, pour une loi de départ $\beta = 1{,}85$ et $\eta = 422$ jours. Sur le papier de Weibull, les points de Kaplan-Meier suivent bien la droite. Attention : avec la conditionnelle ou la prévisionnelle, $\hat\eta$ est très surestimé (1 162 et 941 jours), car les roulements sont retirés juste avant la panne : la censure n'est plus indépendante de leur état.
+
+\textbf{Maintenabilité.} Les temps de réparation après panne suivent une loi log-normale, $M(t) = \Phi\big((\ln t - \hat\mu)/\hat\sigma\big)$ avec $\hat\mu = 2{,}17$ (moyenne de $\ln$ TTR) et $\hat\sigma = 0{,}51$. On en déduit $\text{MTTR} = e^{\hat\mu + \hat\sigma^2/2} = 10{,}0$ h (vrai : 9,1 h) et $t_{90} = 16{,}8$ h : 90 \% des réparations sont finies en moins de 17 h. Le test de Kolmogorov-Smirnov accepte la loi au risque 5 \% (écart maximal 0,063 < $1{,}36/\sqrt{127} = 0{,}121$).
+
+\textbf{Disponibilité.} Avec $\text{MUT} = \text{MTTF} = \eta\,\Gamma(1 + 1/\beta) = 9\,000$ h (375 jours) et $\text{MDT} = 21{,}9$ h (12 h d'attente et la réparation) :
+\begin{equation}
+A = \frac{\text{MUT}}{\text{MUT} + \text{MDT}} = 99{,}76 \ \%,
+\end{equation}
+très proche des 99,79 \% simulés en corrective : chaque machine est un processus de renouvellement. Les stratégies préventives montent jusqu'à 99,94 \%.
+
+\textbf{Sécurité.} Elle n'est pas quantifiée : il faudrait connaître la gravité de chaque panne (dégâts, risques pour les personnes), que ni PRONOSTIA ni la simulation ne donnent.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig25_fmds.png}
+\caption[Indices FMDS calculés sur le journal du parc simulé]{Indices FMDS calculés sur le journal de la stratégie corrective : papier de Weibull, maintenabilité $M(t)$ et disponibilité simulée de chaque stratégie, comparée à la formule du cours.}
+\label{fig:fmds}
+\end{figure}
+
+\textbf{Validation et limites.} Sept tests automatiques vérifient la simulation : même graine, même journal ; règles de chaque stratégie ; sur un grand parc (500 machines pendant 20 ans), lois de Weibull et log-normale retrouvées à moins de 10 \%, disponibilité égale à la formule du cours et coût par heure de la systématique égal à $C(T^*)$. Les temps de réparation, délais, coûts et l'échelle de temps restent des \textbf{hypothèses} : ces chiffres illustrent la méthode du cours, ils ne remplacent pas l'historique d'un vrai parc.
+
 \section{Indicateurs clés (KPIs) du projet}
 
 Le tableau~\ref{tab:kpis} rassemble les indicateurs clés, de la fiabilité jusqu'au coût.
@@ -98,6 +196,9 @@ Le tableau~\ref{tab:kpis} rassemble les indicateurs clés, de la fiabilité jusq
 & Couverture de l'intervalle à 90 \% & 54 \% (Wiener) \\ \hline
 \multirow{2}{*}{Économie} & Gain de la meilleure stratégie & $-47$ \% de coût par heure (Wiener prédictif) \\ \cline{2-3}
 & Pannes évitées & 7 sur 11 (64 \%) \\ \hline
+\multirow{3}{*}{Parc simulé} & Coût de la conditionnelle & 2,04 u par machine et par an ($-52$ \% / corrective) \\ \cline{2-3}
+& Disponibilité (conditionnelle / corrective) & 99,94 \% / 99,79 \% \\ \cline{2-3}
+& MTTR après panne / $t_{90}$ & 10,0 h / 16,8 h \\ \hline
 \end{tabularx}
 \caption[Indicateurs clés de performance (KPIs)]{Indicateurs clés de performance du projet.}
 \label{tab:kpis}
@@ -110,7 +211,8 @@ En usine, la démarche s'utiliserait en deux temps : la fiabilité de la populat
   \item \textbf{peu de données} : 6 roulements d'apprentissage et des durées de vie de 38 à 467 min, même sous une même condition ;
   \item \textbf{défaillances brutales} : pour la plupart des roulements de test, le défaut détectable dure moins de 17 min ;
   \item \textbf{intervalles trop étroits} : l'intervalle du Wiener ne contient la vraie RUL que dans 54 \% des cas, à cause du seuil de défaillance ;
-  \item \textbf{coûts et temps illustratifs} : l'essai est accéléré, et les coûts sont des hypothèses à remplacer par ceux de l'usine.
+  \item \textbf{coûts et temps illustratifs} : l'essai est accéléré, et les coûts sont des hypothèses à remplacer par ceux de l'usine ;
+  \item \textbf{parc simulé} : les temps de réparation, délais et coûts du parc sont des hypothèses, pas des mesures.
 \end{itemize}
 
 \section{Perspectives}
@@ -121,8 +223,9 @@ En usine, la démarche s'utiliserait en deux temps : la fiabilité de la populat
   \item \textbf{Autres réseaux} : GRU et TCN, apprentissage par transfert d'une condition à l'autre \cite{dhungana2025}.
   \item \textbf{Plus de covariables} : température du roulement (mesurée sur certains essais PRONOSTIA), lubrification, profil de charge réel.
   \item \textbf{Explicabilité plus fine} : valeurs de Shapley pour expliquer chaque prédiction, pas seulement le modèle.
+  \item \textbf{Vrai historique de maintenance} : remplacer le parc simulé par le journal d'une vraie GMAO pour estimer les temps de réparation et la disponibilité réels.
   \item \textbf{Déploiement} : calcul en temps réel près de la machine et alertes envoyées à l'équipe de maintenance.
 \end{itemize}
 
 \chapconclusion
-La surveillance vibratoire, associée à une prédiction de la RUL, réduit le coût de maintenance d'environ moitié dans notre étude, à condition que le défaut soit détecté assez tôt pour intervenir. Le processus de Wiener offre le meilleur compromis entre précision, simplicité et explicabilité.
+La surveillance vibratoire, associée à une prédiction de la RUL, réduit le coût de maintenance d'environ moitié dans notre étude, à condition que le défaut soit détecté assez tôt pour intervenir. Le processus de Wiener offre le meilleur compromis entre précision, simplicité et explicabilité. Le parc simulé confirme ce résultat sur 30 machines pendant 5 ans, et montre que les méthodes FMDS du cours, appliquées à un journal de maintenance, retrouvent les lois de départ.
