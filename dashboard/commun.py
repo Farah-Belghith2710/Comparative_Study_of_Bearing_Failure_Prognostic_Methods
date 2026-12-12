@@ -35,7 +35,7 @@ STYLE = """
 [data-testid="stMetricLabel"] p {color: #57606A;}
 [data-testid="stMetricValue"] {color: #1F2328; font-size: 1.75rem !important;}
 /* graphiques posés sur des cartes blanches */
-[data-testid="stPlotlyChart"] {background: #FFFFFF; border: 1px solid #E3E5E8; border-radius: 10px; padding: 6px 8px;}
+[data-testid="stPlotlyChart"] {background: #FFFFFF; border: 1px solid #E3E5E8; border-radius: 10px; overflow: hidden;}
 /* titres de section : texte foncé, sans soulignement */
 [data-testid="stHeading"] h3 {font-size: 1.15rem !important; font-weight: 600; color: #1F2328;}
 /* titre et sous-titre de la page */
